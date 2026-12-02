@@ -1264,7 +1264,7 @@ const DEMANDAS = [
   titulo:'Licença para tratar de interesses particulares (LIP)',
   curto:'Sem vencimentos, até 2 anos. Prazos de 2026: DCARF até 23/11; início até 30/11.',
   publico:['efetivo','ofa','qae','gestor'],
-  chaves:'licenca interesses particulares lip sem vencimentos sem remuneracao afastamento particular artigo 202 atribuicao 2027 dcarf comob',
+  chaves:'licenca interesses particulares lip lsv sem vencimentos sem remuneracao afastamento particular artigo 202 atribuicao 2027 dcarf comob',
   resumo:'Prevista no art. 202 do Estatuto: depois de 5 anos de exercício, o servidor efetivo, o extranumerário e o admitido estável da Lei 500/1974 podem obter licença sem vencimento ou remuneração, por até 2 anos. Não é concedida antes de assumir o exercício (art. 203), e nova licença só depois de 5 anos do fim da anterior (art. 204). Para docentes com aulas atribuídas, o Comunicado COMOB/DCARF nº 44/2026 fixou prazos rígidos para 2026 e para o início de 2027.',
   passos:[
     ['Confira o direito','5 anos de exercício, vínculo efetivo ou estável e sem LIP nos últimos 5 anos.'],
@@ -2431,7 +2431,7 @@ function telaInicio(q){
       '<div class="exemplos">' + EXEMPLOS.map(e => '<button onclick="usar(this.textContent)">'+esc(e)+'</button>').join('') + '</div>' +
     '</section>' +
     '<div id="resposta"></div>' +
-    '<div id="areas-bloco">' + '<button class="m-entrada" onclick="ir(\'m\')"><span class="ic">📚</span><span><b>Manual do Servidor <span class="novo">NOVO</span></b><small>Os '+MANUAL.itens.length+' serviços oficiais da Diretoria de Pessoas (DIPES), passo a passo e ilustrados</small></span><span class="ir">Abrir →</span></button>' + '<div class="sep-areas">ou navegue pelas áreas</div><div class="areas">' + ORDEM_TEMAS.map(id => { const t = tema(id); const n = DEMANDAS.filter(d => d.tema === id).length;
+    '<div id="areas-bloco"><div class="sep-areas">ou navegue pelas áreas</div><div class="areas">' + ORDEM_TEMAS.map(id => { const t = tema(id); const n = DEMANDAS.filter(d => d.tema === id).length;
       return '<button class="area" onclick="ir(\'area/'+id+'\')"><div class="ic">'+t.ic+'</div>' +
         '<div class="tx"><b>'+esc(t.nome)+'</b><span>'+esc(SUB_TEMA[id])+'</span></div>' +
         '<div class="qtd">'+n+' procedimento'+(n>1?'s':'')+'</div></button>'; }).join('') + '</div>' +
@@ -2452,7 +2452,9 @@ function responder(q){
   const alvo = document.getElementById('resposta');
   const R = interpretar(q), r = R.lista;
   document.getElementById('areas-bloco').classList.toggle('oculto', r.length > 0);
+  const prefM = mPreferir(q, r[0]); if (prefM && mMostrar(prefM, alvo)) return;
   if (!r.length){
+    if (mAbrirDireto(q, alvo)) return;
     alvo.innerHTML = '<div class="resp-vazia"><b>Não encontrei esse assunto na base da SEPES.</b><span>Escreva o nome do benefício, do formulário ou da situação. Exemplos: “quinquênio não pago”, “licença-prêmio”, “contrato de AOE”, “férias no SIPAF”. Ou escolha uma área abaixo.</span></div>';
     alvo.innerHTML += mSugestoes(q, 4);
     document.getElementById('areas-bloco').classList.remove('oculto');
@@ -2479,7 +2481,8 @@ function responder(q){
       '<a class="btn btn-pri" href="'+mo.u+'" target="_blank" rel="noopener">'+(mo.e==='pdf'?'Abrir .pdf':'Baixar .'+mo.e)+'</a></div>';
   }
   alvo.innerHTML = '<div class="entendi">Entendi: <b>'+esc(top.it.titulo)+'</b></div>' + cartaoForm + alt +
-    (top.tipo === 'g' ? respostaGuia(top.it, q) : respostaDemanda(top.it)) + mSugestoes(q, 3);
+    mAbas(top.tipo === 'g' ? respostaGuia(top.it, q) : respostaDemanda(top.it), mRelacionados(q, top));
+  if (document.getElementById('m-dipes')) mLigar();
   setTimeout(() => {
     const e = document.querySelector('.entendi'); if (e) e.scrollIntoView({behavior:'smooth', block:'start'});
   }, 60);
@@ -2831,13 +2834,28 @@ a.m-lei:hover{border-color:var(--cc);box-shadow:var(--sombra)}
 .m-liga:hover{filter:brightness(1.08)}
 .m-liga .i{font-size:22px}.m-liga b{display:block;font-size:14.5px}.m-liga small{display:block;font-size:12.5px;opacity:.8}
 .m-liga .ir{margin-left:auto;font-weight:700;white-space:nowrap}
-.m-sug{margin:14px 0 0;background:#fff;border:1px solid var(--c200);border-radius:14px;padding:14px 16px}
+.m-sug{margin:0 0 14px;background:#fff;border:1px solid var(--c200);border-radius:14px;padding:14px 16px}
 .m-sug>small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--c500);margin-bottom:6px}
 .m-sug button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px;cursor:pointer;font:inherit}
 .m-sug button:hover{background:var(--c50)}
 .m-sug .bol{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--cs);flex:none}
 .m-sug b{display:block;font-size:14px}.m-sug span small{display:block;font-size:12px;color:var(--c500)}
 
+/* abas SEPES x DIPES */
+.m-abas{display:flex;gap:6px;background:#fff;border:1px solid var(--c200);border-radius:14px;padding:5px;margin:0 0 14px;scroll-margin-top:80px}
+.m-abas button{flex:1;border:0;background:none;border-radius:10px;padding:11px 12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--c700);cursor:pointer;transition:var(--t)}
+.m-abas button:hover{background:var(--c50)}
+.m-abas button.ativo{background:var(--grafite);color:#fff;box-shadow:0 4px 12px rgba(35,31,32,.18)}
+.m-outros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.m-outros span{font-size:13px;color:var(--c500)}
+.m-outros button{border:1px solid var(--c200);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.m-outros button.ativo{border-color:var(--grafite);background:var(--grafite);color:#fff}
+.m-painel .m-ficha{margin-top:0}
+.m-painel{scroll-margin-top:136px}
+.m-abas{position:sticky;top:72px;z-index:30;box-shadow:0 6px 18px rgba(20,22,26,.06)}
+.m-divisor{display:flex;align-items:center;gap:14px;margin:30px 0 14px;padding:16px 18px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#231F20,#3a3335 70%,#8f1d22)}
+.m-divisor span{font-size:26px}.m-divisor b{display:block;font-size:17px}.m-divisor small{display:block;font-size:13px;opacity:.8}
+@media (max-width:640px){.m-abas button{font-size:13px;padding:10px 6px}}
 /* zoom de imagem */
 .m-zoom{position:fixed;inset:0;z-index:90;background:rgba(15,13,14,.86);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .m-zoom img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
@@ -2888,16 +2906,29 @@ const mIco = it => MICO[it.id] || MCAT[it.c].ic;
 const mDataNum = s => { const p = (s||'').split('/'); return p.length === 3 ? +(p[2]+p[1]+p[0]) : 0; };
 let M_FILTRO = -1, M_Q = '';
 
+const M_PARE = /^(de|do|da|dos|das|e|o|a|os|as|em|no|na|nos|nas|um|uma|para|pra|com|por|que|como|qual|quais|sobre|meu|minha|ao|aos|se|ou|preciso|fazer|quero)$/;
+const mTokens = q => norm(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w => w.length > 1 && !M_PARE.test(w));
+const mPalavras = s => norm(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+const mRaiz = w => w.length <= 4 ? w : w.slice(0, Math.max(4, w.length - 2));
+const mTem = (pal, w) => { const r = mRaiz(w); return pal.some(p => p.startsWith(r)); };
 function mBuscar(q, lista){
-  const tk = norm(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w => w.length > 2 && !/^(com|para|por|dos|das|que|uma|sobre|como|qual)$/.test(w));
+  const tk = mTokens(q);
   if (!tk.length) return lista.map(it => ({it, p:0}));
   return lista.map(it => {
-    const t = norm(it.t), k = norm(it.k + ' ' + MCAT[it.c].n);
-    let p = 0; tk.forEach(w => { const r = w.slice(0, Math.max(4, w.length - 2)); if (t.includes(r)) p += 3; else if (k.includes(r)) p += 1; });
-    return {it, p};
+    const pt = it._pt || (it._pt = mPalavras(it.t)), pk = it._pk || (it._pk = mPalavras(it.k + ' ' + MCAT[it.c].n));
+    let p = 0, todos = true; tk.forEach(w => { if (mTem(pt, w)) p += 3; else { todos = false; if (mTem(pk, w)) p += 1; } });
+    return {it, p, todos};
   }).filter(x => x.p > 0).sort((a,b) => b.p - a.p);
 }
-
+/* o título oficial do Manual responde melhor do que o procedimento da SEPES encontrado? */
+function mPreferir(q, topoSepes){
+  const tk = mTokens(q); if (!tk.length) return null;
+  const A = mBuscar(q, MANUAL.itens).filter(x => x.todos);
+  if (!A.length) return null;
+  if (topoSepes){ const it = topoSepes.it, pai = it.pai && porId(it.pai);
+    const ps = mPalavras([it.titulo, it.curto, it.chaves, pai && pai.titulo, pai && pai.chaves].filter(Boolean).join(' ')); if (tk.every(w => mTem(ps, w))) return null; }
+  return A.map(x => x.it);
+}
 /* ---------- página inicial do manual ---------- */
 function telaManual(){
   const ult = MANUAL.itens.map(x => x.at).sort((a,b) => mDataNum(b) - mDataNum(a))[0];
@@ -2931,7 +2962,7 @@ function mCard(it){
 }
 
 /* ---------- ficha de um serviço ---------- */
-function telaManualItem(it){
+function telaManualItem(it, inline){
   const c = MCAT[it.c];
   const secs = [];
   const add = (id, ic, tit, html, cls) => { if (html) secs.push({id, ic, tit, html, cls:cls||''}); };
@@ -2965,24 +2996,22 @@ function telaManualItem(it){
   const pos = mesmos.findIndex(x => x.id === it.id), ant = mesmos[pos-1], prox = mesmos[pos+1];
   const ver = Object.keys(M_LIGA).filter(k => M_LIGA[k].includes(it.id) && porId(k));
   return '<div class="m-ficha" style="'+mVars(it.c)+'">' +
-    '<nav class="trilha"><a onclick="ir(\'\')">Início</a><i>›</i><a onclick="ir(\'m\')">Manual do Servidor</a><i>›</i><a onclick="M_FILTRO='+it.c+';ir(\'m\')">'+esc(c.n)+'</a></nav>' +
+    (inline ? '' : '<nav class="trilha"><a onclick="ir(\'\')">Início</a><i>›</i><span>'+esc(it.t)+'</span></nav>') +
     '<header class="m-topo"><div class="bol">'+mIco(it)+'</div><span class="m-chip">'+c.ic+' '+esc(c.n)+'</span>' +
       '<h1>'+esc(it.t)+'</h1>' + (it.ro ? '<p>'+esc(it.ro)+'</p>' : '') +
       '<div class="m-meta"><span>📅 Atualizado pela DIPES em <b>'+esc(it.at || '—')+'</b></span>' +
       '<a href="'+it.u+'" target="_blank" rel="noopener">🔗 Página oficial ↗</a>' +
-      '<a onclick="window.print()">🖨️ Imprimir</a><a onclick="mCopiarLink(\''+it.id+'\')">🔗 Copiar link</a></div></header>' +
+      '<a onclick="window.print()">🖨️ Imprimir</a></div></header>' +
     '<div class="m-fatos">'+fatos+'</div>' +
     '<div class="m-corpo"><div>' +
-      (ver.length ? '<div class="m-ver"><small>NA ORIENTAÇÃO SEPES · URE SUL 1</small>' + ver.map(k => { const d = porId(k);
+      (ver.length && !inline ? '<div class="m-ver"><small>NA ORIENTAÇÃO SEPES · URE SUL 1</small>' + ver.map(k => { const d = porId(k);
         return '<button onclick="ir(\'p/'+k+'\')"><span>'+d.ic+'</span><span><b>'+esc(d.titulo)+'</b></span><span style="margin-left:auto">→</span></button>'; }).join('') + '</div>' : '') +
       secs.map(s => '<section class="m-sec '+s.cls+'" id="ms-'+s.id+'"><h2><span class="i">'+s.ic+'</span>'+s.tit+'</h2>'+s.html+'</section>').join('') +
       '<div class="m-fonte"><span class="i">🏛️</span><p><b>Fonte oficial:</b> Manual do Servidor da Diretoria de Pessoas (DIPES/SEDUC-SP), atualizado em '+esc(it.at||'—')+'. Conteúdo reproduzido em '+MANUAL.coletado+'; em caso de divergência, vale a <a href="'+it.u+'" target="_blank" rel="noopener">página oficial ↗</a>.</p></div>' +
-      '<div class="m-nav">' + (ant ? '<button onclick="ir(\'m/'+ant.id+'\')"><small>← Anterior em '+esc(c.n)+'</small><b>'+esc(ant.t)+'</b></button>' : '<span></span>') +
-        (prox ? '<button onclick="ir(\'m/'+prox.id+'\')"><small>Próximo em '+esc(c.n)+' →</small><b>'+esc(prox.t)+'</b></button>' : '<span></span>') + '</div>' +
+
     '</div><aside class="m-indice"><small>NESTA PÁGINA</small>' +
       secs.map(s => '<a data-s="'+s.id+'" onclick="mIr(\''+s.id+'\')">'+s.ic+' '+s.tit+'</a>').join('') +
-      '<div class="acoes"><a class="btn btn-bloco" href="'+it.u+'" target="_blank" rel="noopener">Página oficial ↗</a>' +
-      '<button class="btn btn-bloco" onclick="ir(\'m\')">← Todos os serviços</button></div></aside></div></div>';
+      '<div class="acoes"><a class="btn btn-bloco" href="'+it.u+'" target="_blank" rel="noopener">Página oficial ↗</a></div></aside></div></div>';
 }
 function mEtapas(lista){
   let n = 0;
@@ -3003,6 +3032,7 @@ function mCopiarLink(id){ const u = location.href.split('#')[0] + '#/m/' + id;
 function mLigar(){
   /* documentos: clicar marca como conferido */
   const lis = [...document.querySelectorAll('.m-docs li')];
+  if (lis.length && lis[0].dataset.lig) return; lis.forEach(l => l.dataset.lig = 1);
   const at = () => { const n = lis.filter(l => l.classList.contains('ok')).length, t = document.getElementById('mpt'), b = document.getElementById('mpb');
     if (t) t.textContent = n + ' de ' + lis.length + ' conferidos'; if (b) b.style.width = (lis.length ? n * 100 / lis.length : 0) + '%'; };
   lis.forEach(l => l.addEventListener('click', e => { if (e.target.closest('a')) return; l.classList.toggle('ok'); at(); }));
@@ -3021,7 +3051,57 @@ function mSugestoes(q, n){
   const r = t.filter(x => x.p >= 3 && x.p >= top * 0.7).slice(0, n || 3);
   if (!r.length) return '';
   return '<div class="m-sug"><small>📚 NO MANUAL DO SERVIDOR (DIPES)</small>' + r.map(x =>
-    '<button style="'+mVars(x.it.c)+'" onclick="ir(\'m/'+x.it.id+'\')"><span class="bol">'+mIco(x.it)+'</span><span><b>'+esc(x.it.t)+'</b><small>'+esc(MCAT[x.it.c].n)+' · atualizado em '+esc(x.it.at)+'</small></span><span style="margin-left:auto">→</span></button>').join('') + '</div>';
+    '<button style="'+mVars(x.it.c)+'" onclick="mResposta(\''+x.it.id+'\')"><span class="bol">'+mIco(x.it)+'</span><span><b>'+esc(x.it.t)+'</b><small>'+esc(MCAT[x.it.c].n)+' · atualizado em '+esc(x.it.at)+'</small></span><span style="margin-left:auto">→</span></button>').join('') + '</div>';
+}
+/* pergunta sem procedimento da SEPES: abre direto a ficha oficial, ou mostra as opções */
+function mMostrar(lista, alvo){
+  if (lista.length === 1){ mResposta(lista[0].id); return true; }
+  alvo.innerHTML = '<div class="escolha"><b>Para responder certo, preciso saber qual destes é o seu caso:</b>' +
+    lista.slice(0, 5).map(it => '<button onclick="mResposta(\''+it.id+'\')"><span class="ic">'+mIco(it)+'</span><span><b>'+esc(it.t)+'</b><small>'+esc(MCAT[it.c].n)+' · Manual do Servidor (DIPES)</small></span></button>').join('') +
+    '<p>Nenhum serve? Reescreva com outras palavras. <a onclick="ir(\'\')">Nova pergunta</a></p></div>';
+  document.getElementById('areas-bloco').classList.add('oculto');
+  return true;
+}
+/* mostra o conteúdo do Manual como resposta da pesquisa (sem sair da página) */
+function mResposta(id){
+  const it = mPor(id), alvo = document.getElementById('resposta'); if (!it || !alvo) return;
+  document.getElementById('areas-bloco').classList.add('oculto');
+  alvo.innerHTML = '<div class="entendi">Entendi: <b>'+esc(it.t)+'</b></div>' +
+    '<div class="nao-e"><button class="limpar" onclick="ir(\'\')">Nova pergunta</button></div>' + telaManualItem(it, true);
+  mLigar();
+  setTimeout(() => { const e = document.querySelector('.entendi'); if (e) e.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+}
+/* resposta da SEPES + conteúdo oficial da DIPES em abas */
+function mRelacionados(q, top){
+  const ids = [], ad = id => { if (id && mPor(id) && !ids.includes(id)) ids.push(id); };
+  const d = top.tipo === 'g' ? porId(top.it.pai) : top.it;
+  mBuscar(q, MANUAL.itens).filter(x => x.todos).forEach(x => ad(x.it.id));
+  (M_LIGA[d.id] || []).forEach(ad);
+  return ids;
+}
+/* resposta completa: orientação da URE Sul 1 e, em seguida, todo o conteúdo oficial da DIPES */
+function mAbas(htmlSepes, ids){
+  if (!ids.length) return htmlSepes;
+  const outros = ids.length > 1 ? '<div class="m-outros"><span>Outros serviços da DIPES sobre o tema:</span>' + ids.map((id,i) => { const it = mPor(id);
+    return '<button class="'+(i?'':'ativo')+'" onclick="mTrocar(\''+id+'\', this)">'+mIco(it)+' '+esc(it.t)+'</button>'; }).join('') + '</div>' : '';
+  return '<div class="m-abas"><button class="ativo" onclick="mAba(\'sepes\', this)">📍 Orientação da URE Sul 1</button>' +
+      '<button onclick="mAba(\'dipes\', this)">📚 Manual oficial da DIPES</button></div>' +
+    '<div class="m-painel" id="mp-sepes">' + htmlSepes + '</div>' +
+    '<div class="m-painel" id="mp-dipes"><div class="m-divisor"><span>📚</span><div><b>Manual oficial da DIPES</b><small>Conteúdo completo da Diretoria de Pessoas (SEDUC-SP) sobre este assunto</small></div></div>' +
+      outros + '<div id="m-dipes">' + telaManualItem(mPor(ids[0]), true) + '</div></div>';
+}
+function mAba(p, b){
+  document.querySelectorAll('.m-abas button').forEach(x => x.classList.toggle('ativo', x === b));
+  const e = document.getElementById('mp-' + p); if (e) e.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function mTrocar(id, b){
+  document.querySelectorAll('.m-outros button').forEach(x => x.classList.toggle('ativo', x === b));
+  document.getElementById('m-dipes').innerHTML = telaManualItem(mPor(id), true); mLigar();
+}
+/* pergunta sem procedimento da SEPES: abre direto a ficha oficial, ou mostra as opções */
+function mAbrirDireto(q, alvo){
+  const t = mBuscar(q, MANUAL.itens).filter(x => x.p >= 3); if (!t.length) return false;
+  const top = t[0].p; return mMostrar(t.filter(x => x.p >= top * 0.7).map(x => x.it), alvo);
 }
 function mBotaoFicha(d){
   const ids = (M_LIGA[d.id] || []).filter(mPor); if (!ids.length) return '';
