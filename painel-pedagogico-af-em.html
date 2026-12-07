@@ -670,7 +670,7 @@
           </div>
         </div>
         <div class="doc-preview"><textarea id="e-texto"></textarea></div>
-        <div class="disclaimer"><strong>A responsabilidade do conteúdo é da equipe.</strong> O cabeçalho (identificação, elegibilidade) vem do cadastro da escola; as seções III, IV e VI trazem a redação técnica a partir da condição registrada, e a seção V traz o roteiro da entrevista com a família. Os campos com linhas em branco (entrevista com a família e observações do professor especializado) e os trechos entre colchetes devem ser preenchidos pela equipe com informações reais antes de assinar. O texto abaixo pode ser editado livremente: o arquivo .docx é gerado a partir do que estiver na caixa. Este painel não usa inteligência artificial nem consulta a internet — nada aqui substitui o laudo, a avaliação pedagógica ou o olhar da equipe sobre o estudante.</div>
+        <div class="disclaimer"><strong>A responsabilidade do conteúdo é da equipe.</strong> O cabeçalho (identificação, elegibilidade) vem do cadastro da escola; as seções III, IV e VI trazem a redação técnica a partir da condição registrada, e a seção V traz o roteiro da entrevista com a família. Os campos da entrevista com a família e das observações do professor especializado vêm com uma proposta inicial de redação (hipóteses de trabalho, não fatos observados); o professor deve confirmar, ajustar ou substituir antes de assinar, assim como os trechos entre colchetes. O texto abaixo pode ser editado livremente: o arquivo .docx é gerado a partir do que estiver na caixa. Este painel não usa inteligência artificial nem consulta a internet — nada aqui substitui o laudo, a avaliação pedagógica ou o olhar da equipe sobre o estudante.</div>
       </div>
     </section>
 
@@ -773,6 +773,11 @@ const ALUNOS = [
     nivelApoio:'Nível de Apoio 2',
     laudo:{ emissor:'emitido pela UBS Jardim Lourdes (08/07/2026) e complementado por relatório neurológico do Hospital Sabará Infantil',
             obs:'O documento registra diagnóstico de TEA de suporte nível 2 desde os 10 anos de idade, além de diagnóstico de asma e escoliose, com acompanhamento para essas condições. O relatório neurológico indica prejuízo na comunicação social associado a interesses restritos, uso regular de medicação e encaminhamento para intervenções multidisciplinares. O laudo informa ainda seguimento em serviço especializado em TEA e encaminhamento para acompanhamento no CAPS Infantojuvenil.' },
+    preenche:{
+      fam_acomp:'Conforme o laudo, {NOME} tem diagnóstico de TEA desde os 10 anos, faz uso regular de medicação, é acompanhado em serviço especializado em TEA e foi encaminhado ao CAPS Infantojuvenil, além de acompanhamento para asma e escoliose. A confirmar com a mãe: profissionais, periodicidade, horários que possam interferir na frequência escolar e relatórios atualizados para a escola.',
+      fam_prec:'Proposta inicial, a confirmar com a mãe: o laudo registra prejuízo na comunicação social associado a interesses restritos; tendem a ser apontadas preocupações com a interação com colegas, a flexibilidade diante de mudanças e a transição para o Ensino Médio, que se aproxima por estar no 9º ano.',
+      fam_exp:'Proposta inicial, a confirmar com a mãe: conclusão do Ensino Fundamental com aprendizagem dos conteúdos, preparação gradativa para a transição ao Ensino Médio, ampliação da autonomia e construção de vínculos positivos com colegas e professores.'
+    },
     responsavel:{ nome:'Maria Cristina da Silva dos Santos', parentesco:'mãe', tel:'(11) 96054-5551', emergencia:'Maria Cristina (mãe)' } }
 ];
 ALUNOS.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
@@ -1535,6 +1540,89 @@ function listaPt(arr){
 }
 function maiuscula1(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
 
+// Proposta inicial de preenchimento (campos de entrevista/observação). Redigida como hipótese de trabalho
+// a partir do laudo e da literatura de educação inclusiva; o professor confirma ou altera.
+const ESTUDO_PREENCHE = {
+  tea: {
+    fam_hab:'Proposta inicial, a confirmar com a família: costuma-se identificar, em estudantes com TEA, habilidades como memória para informações de interesse, atenção a detalhes, facilidade com rotinas e com recursos visuais e tecnológicos. Os interesses específicos de {NOME} indicados pela família devem ser registrados e usados como ponte para o engajamento nas aprendizagens.',
+    fam_prec:'Proposta inicial, a confirmar: tendem a ser apontadas preocupações com a interação com colegas, a flexibilidade diante de mudanças de rotina, a compreensão de situações sociais e a organização das tarefas escolares, além do bem-estar emocional na transição entre as etapas de ensino.',
+    fam_exp:'Proposta inicial, a confirmar: espera-se, em geral, que a escola favoreça a permanência com qualidade, a aprendizagem dos conteúdos, a ampliação da autonomia e a construção de vínculos positivos com colegas e professores, com comunicação frequente entre escola e família.',
+    fam_acomp:'A confirmar com a família: frequência, periodicidade e profissionais dos acompanhamentos indicados (por exemplo, fonoaudiologia, psicologia, terapia ocupacional e acompanhamento médico), bem como o uso de medicação, com solicitação de relatórios atualizados para subsidiar o trabalho pedagógico.',
+    fam_casa:'Proposta inicial, a confirmar: rotina previsível com horários definidos, antecipação verbal e visual de mudanças, instruções objetivas, pausas planejadas e uso dos interesses do estudante como reforço positivo. A família pode informar sinais de sobrecarga e formas eficazes de acalmá-lo, para que a escola adote condutas coerentes.',
+    aee_leit:'Hipótese inicial, a confirmar por avaliação diagnóstica (leitura de palavras, frases e textos curtos, e produção de escrita espontânea): estudantes com TEA podem apresentar decodificação preservada, com maior dificuldade na compreensão de inferências, ironias, linguagem figurada e na produção de textos que exigem ponto de vista e imaginação. Recomenda-se aplicar sondagem com textos de interesse e perguntas literais, inferenciais e de opinião.',
+    aee_mat:'Hipótese inicial, a confirmar por sondagem com atividades de numeração, operações, resolução de problemas e geometria condizentes com o 9º ano: pode haver facilidade em procedimentos e padrões, e dificuldade na interpretação de enunciados contextualizados e em problemas abertos. Verificar a necessidade de retomar pré-requisitos e de apoiar com materiais visuais e passo a passo.',
+    aee_com:'Hipótese inicial, a confirmar por observação em diferentes espaços (sala, intervalo, atividades em grupo): possíveis desafios no início e na manutenção de conversas, na reciprocidade, na leitura de intenções e expressões dos colegas e na comunicação de necessidades e desconfortos. Observar o uso de linguagem verbal, gestos, contato visual e a resposta à mediação do adulto.',
+    aee_aut:'Hipótese inicial, a confirmar por observação: possível necessidade de apoio na organização do material, no cumprimento de prazos, na transição entre atividades e na autorregulação diante de imprevistos, com ampliação gradativa da autonomia por meio de rotinas visuais, listas de verificação e metas curtas.',
+    aee_cons:'A partir do quadro descrito no laudo, sugere-se: (a) plano de AEE com foco em comunicação funcional, funções executivas (planejamento e organização), compreensão leitora e habilidades sociais; (b) orientação aos professores quanto à previsibilidade, à antecipação de mudanças e à mediação nas atividades em grupo; (c) preparação da turma para o respeito às diferenças; (d) articulação com a família e com os serviços de saúde; (e) reavaliação das estratégias ao final de cada bimestre. As conclusões definitivas dependem das avaliações do professor especializado.'
+  },
+  di: {
+    fam_hab:'Proposta inicial, a confirmar com a família: costumam ser destacadas habilidades práticas do cotidiano, afetividade, disposição para atividades concretas e interesses específicos que podem ser utilizados como motivação para a aprendizagem.',
+    fam_prec:'Proposta inicial, a confirmar: dificuldades com a compreensão de conteúdos abstratos, a leitura e a escrita, a autonomia nas tarefas escolares e o acompanhamento do ritmo da turma.',
+    fam_exp:'Proposta inicial, a confirmar: expectativa de aprendizagem significativa, ampliação da autonomia, participação social e preparação para a vida adulta e o mundo do trabalho.',
+    fam_acomp:'A confirmar com a família: acompanhamentos de saúde e terapêuticos em curso, periodicidade e profissionais, com solicitação de relatórios atualizados.',
+    fam_casa:'Proposta inicial, a confirmar: rotinas previsíveis, tarefas curtas e concretas, reforço positivo e participação em atividades domésticas que favoreçam a autonomia.',
+    aee_leit:'Hipótese inicial, a confirmar por sondagem: níveis de alfabetização e letramento a identificar, com leitura de palavras, frases e textos curtos e produção escrita assistida.',
+    aee_mat:'Hipótese inicial, a confirmar por sondagem: domínio de numeração, operações básicas e uso funcional do número no cotidiano, com apoio de material concreto.',
+    aee_com:'Hipótese inicial, a confirmar por observação: compreensão de comandos, expressão de necessidades e interação com pares e adultos em diferentes contextos.',
+    aee_aut:'Hipótese inicial, a confirmar por observação: autonomia na organização do material, na locomoção e na realização das tarefas, a ser ampliada gradativamente com rotinas e apoios visuais.',
+    aee_cons:'Sugere-se plano de AEE com adaptação curricular, foco em aprendizagens funcionais, mediação frequente, uso de recursos concretos e articulação com a família e a equipe docente, com reavaliação a cada bimestre.'
+  },
+  dislexia: {
+    fam_hab:'Proposta inicial, a confirmar: costumam ser relatadas boa oralidade, raciocínio e criatividade, com maior facilidade ao aprender por meio de conversas, imagens e experiências práticas.',
+    fam_prec:'Proposta inicial, a confirmar: lentidão e esforço na leitura, erros de escrita, evitação de tarefas de leitura e impacto na autoestima.',
+    fam_exp:'Proposta inicial, a confirmar: avaliação justa do que o estudante sabe, acesso a recursos de apoio e fortalecimento da confiança.',
+    fam_acomp:'A confirmar com a família: acompanhamento fonoaudiológico e psicopedagógico, periodicidade e relatórios disponíveis.',
+    fam_casa:'Proposta inicial, a confirmar: leitura compartilhada diária, audiolivros e valorização do esforço.',
+    aee_leit:'Hipótese inicial, a confirmar por sondagem: precisão e fluência de leitura, consciência fonológica e ortografia, com avaliação da compreensão oral e escrita.',
+    aee_mat:'Hipótese inicial, a confirmar: raciocínio preservado, com possíveis dificuldades na leitura de enunciados.',
+    aee_com:'Hipótese inicial, a confirmar por observação: comunicação oral em geral preservada, com possível insegurança em leitura em voz alta.',
+    aee_aut:'Hipótese inicial, a confirmar: apoio na organização das anotações e no uso de recursos de leitura e escrita assistida.',
+    aee_cons:'Sugere-se plano de AEE com estratégias de leitura mediada, tecnologia assistiva e flexibilização avaliativa.'
+  },
+  tdah: {
+    fam_hab:'Proposta inicial, a confirmar: costumam ser relatadas energia, criatividade, curiosidade e envolvimento intenso em atividades de interesse.',
+    fam_prec:'Proposta inicial, a confirmar: desatenção, esquecimento de materiais, dificuldade de concluir tarefas e impulsividade.',
+    fam_exp:'Proposta inicial, a confirmar: apoio na organização, regras claras e valorização das conquistas.',
+    fam_acomp:'A confirmar com a família: acompanhamento médico/psicológico e uso de medicação, com relatórios atualizados.',
+    fam_casa:'Proposta inicial, a confirmar: rotina estruturada, agenda, divisão das tarefas em etapas e reforço positivo.',
+    aee_leit:'Hipótese inicial, a confirmar por sondagem: possível perda de detalhes na leitura e dificuldade de planejar e revisar textos.',
+    aee_mat:'Hipótese inicial, a confirmar: possíveis erros por desatenção e dificuldade em problemas de várias etapas.',
+    aee_com:'Hipótese inicial, a confirmar por observação: participação ativa, com possível impulsividade nas interações.',
+    aee_aut:'Hipótese inicial, a confirmar: apoio em organização do material, gestão do tempo e conclusão das tarefas.',
+    aee_cons:'Sugere-se plano de AEE com treino de funções executivas, rotinas e articulação com o acompanhamento clínico.'
+  }
+};
+function estudoPreenche(a, conds, ctx){
+  const keys = ['fam_hab','fam_prec','fam_exp','fam_acomp','fam_casa','aee_leit','aee_mat','aee_com','aee_aut','aee_cons'];
+  const out = {};
+  conds.forEach(c=>{
+    if(ESTUDO_PREENCHE[c] || !ESTUDO_MODELO[c] || c==='nenhuma') return;
+    const m = ESTUDO_MODELO[c];
+    ESTUDO_PREENCHE[c] = {
+      fam_hab:'Proposta inicial, a confirmar com a família: habilidades, interesses e pontos fortes de {NOME} (como facilidade com recursos visuais, práticos ou tecnológicos, criatividade e afetividade), a serem usados como ponto de partida para o engajamento nas aprendizagens.',
+      fam_prec:'Proposta inicial, a confirmar: dificuldades percebidas '+m.mediacao+', com possível impacto na autoestima e na participação escolar.',
+      fam_exp:'Proposta inicial, a confirmar: aprendizagem com qualidade, ampliação da autonomia, acesso a recursos de apoio adequados e boa convivência na escola, com comunicação frequente entre escola e família.',
+      fam_acomp:'A confirmar com a família: acompanhamentos em curso ('+(m.acomps.length?listaPt(m.acomps):'saúde e terapêuticos')+'), periodicidade, profissionais e relatórios atualizados para a escola.',
+      fam_casa:'Proposta inicial, a confirmar: rotina previsível, instruções claras, reforço positivo e estratégias já utilizadas com sucesso em casa, para que a escola adote condutas coerentes.',
+      aee_leit:'Hipótese inicial, a confirmar por sondagem de leitura e escrita: níveis de decodificação, fluência, compreensão e produção textual, considerando '+m.caract+'.',
+      aee_mat:'Hipótese inicial, a confirmar por sondagem: domínio de numeração, operações, resolução de problemas e geometria condizentes com a série, com atenção às repercussões do quadro '+m.de+'.',
+      aee_com:'Hipótese inicial, a confirmar por observação em diferentes espaços da escola: comunicação, participação e interação com colegas e professores, com atenção ao que se refere '+m.mediacao+'.',
+      aee_aut:'Hipótese inicial, a confirmar por observação: autonomia na organização do material, no cumprimento das tarefas e na autorregulação, com apoio gradativo.',
+      aee_cons:'Sugere-se plano de AEE com foco em '+m.foco+', orientação aos professores, articulação com a família e os serviços de saúde e reavaliação das estratégias a cada bimestre.'
+    };
+  });
+  const base = conds.filter(c=>ESTUDO_PREENCHE[c]);
+  keys.forEach(k=>{
+    if(a.preenche && a.preenche[k]){ out[k] = estudoFill(a.preenche[k], ctx); return; }
+    let parts = unique(base.map(c=>ESTUDO_PREENCHE[c][k]));
+    if(!parts.length){
+      parts = ['Proposta inicial, a confirmar pela equipe a partir da entrevista com a família, da observação em sala e da avaliação pedagógica de {NOME}, considerando o laudo arquivado no prontuário.'];
+    }
+    out[k] = parts.map(p=>estudoFill(p, ctx)).join(' ');
+  });
+  return out;
+}
+
 function montarEstudoTexto(a, o){
   // o: { nivelApoio, diretor, coordenador, aee }
   const ctx = estudoCtx(a);
@@ -1615,8 +1703,10 @@ function montarEstudoTexto(a, o){
   const acomps = unique(M.flatMap(m=>m.acomps));
   push('Também é importante verificar se '+F('{ART_} {EST}')+' realiza acompanhamentos externos'+(acomps.length ? ' (como '+listaPt(acomps)+')' : '')+', quais orientações a família considera relevantes para o contexto escolar e quais estratégias contribuem para sua organização, participação e aprendizagem.','');
   push('Informações a serem registradas pela equipe escolar em entrevista com a família:','');
-  const linhas = ['____________________________________________________________','____________________________________________________________'];
-  ['Habilidades, interesses e potencialidades identificados pela família','Principais preocupações e dificuldades percebidas','Expectativas em relação ao desenvolvimento escolar e à autonomia','Acompanhamentos profissionais informados pela família','Estratégias utilizadas em casa que podem contribuir para o trabalho pedagógico','Observações adicionais'].forEach(t=>{ push(t+':'); push(...linhas); push(''); });
+  const P = estudoPreenche(a, conds, ctx);
+  push('Texto-base proposto a partir do laudo e da literatura de educação inclusiva; a equipe deve confirmar, ajustar ou substituir cada item após a conversa com a família.','');
+  [['Habilidades, interesses e potencialidades identificados pela família','fam_hab'],['Principais preocupações e dificuldades percebidas','fam_prec'],['Expectativas em relação ao desenvolvimento escolar e à autonomia','fam_exp'],['Acompanhamentos profissionais informados pela família','fam_acomp'],['Estratégias utilizadas em casa que podem contribuir para o trabalho pedagógico','fam_casa']].forEach(([t,k])=>{ push(t+': '+P[k]); push(''); });
+  push('Observações adicionais: Registrar, após a entrevista, informações complementares da família (rotina, sono, alimentação, sensibilidades sensoriais, situações que geram desorganização e formas eficazes de acolhimento) e eventuais combinados entre escola e família.','');
 
   // VI
   push('VI – Informações coletadas pelo Professor Especializado da Educação Especial durante o estudo de caso','');
@@ -1633,12 +1723,13 @@ function montarEstudoTexto(a, o){
   push('Acompanhamento da aprendizagem','');
   push('O acompanhamento deverá ocorrer de forma contínua, considerando o desempenho de '+ctx.NOME+' nas atividades propostas, sua evolução em relação aos objetivos pedagógicos e o nível de autonomia alcançado. Recomenda-se utilizar registros de observação, análise das produções escolares, atividades práticas, avaliações com diferentes possibilidades de resposta e listas de verificação das habilidades desenvolvidas. Considerando o quadro apresentado, indicam-se ainda: '+unique(conds.map(c=>CONDICOES_TEXTO[c].instrumento)).join('; ')+'. As estratégias adotadas deverão ser revistas periodicamente, conforme os resultados observados.','');
   push('Informações a serem complementadas pelo professor especializado','');
-  push('Hipótese de leitura e escrita:'); push(...linhas); push('');
-  push('Nível de raciocínio lógico-matemático:'); push(...linhas); push('');
-  push('Comunicação e interação social:'); push(...linhas); push('');
-  push('Autonomia e organização:'); push(...linhas); push('');
+  push('Texto-base proposto como hipótese de trabalho, a ser confirmado ou alterado pelo professor especializado após a avaliação diagnóstica e a observação do estudante.','');
+  push('Hipótese de leitura e escrita: '+P.aee_leit,'');
+  push('Nível de raciocínio lógico-matemático: '+P.aee_mat,'');
+  push('Comunicação e interação social: '+P.aee_com,'');
+  push('Autonomia e organização: '+P.aee_aut,'');
   push('Recursos pedagógicos e adaptações necessárias: Utilização de instruções claras e objetivas, organização visual das atividades, mediação pedagógica quando necessária, reforço positivo e acompanhamento sistemático da aprendizagem. Em razão do quadro apresentado, destacam-se ainda: '+unique(conds.map(c=>CONDICOES_TEXTO[c].estrategia)).join('; ')+'.','');
-  push('Considerações do professor especializado:'); push(...linhas); push('');
+  push('Considerações do professor especializado: '+P.aee_cons,'');
 
   // VII
   push('VII – Assinaturas:','');
