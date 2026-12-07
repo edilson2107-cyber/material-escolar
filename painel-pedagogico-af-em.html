@@ -766,7 +766,10 @@ const ALUNOS = [
   { nome:'Pedro Henrique Oliveira Ferrão de Tomazo', ra:'000114257974-8', nasc:'26/02/2008', anoSerie:'3s', turma:'C',
     elegibilidade:'Síndrome de Down (Deficiência Intelectual)', condicoes:['di'] },
   { nome:'Miguel Rodrigues Silva', ra:'000113915124-1', nasc:'19/02/2010', anoSerie:'2s', turma:'B',
-    elegibilidade:'Deficiência Intelectual', condicoes:['di'] }
+    elegibilidade:'Deficiência Intelectual', condicoes:['di'] },
+  { nome:'Pedro Miguel dos Santos', ra:'', nasc:'13/01/2012', anoSerie:'9a', turma:'B',
+    elegibilidade:'Transtorno do Espectro Autista (TEA) — suporte nível 2 (CID-10 F84.9)', condicoes:['tea'],
+    responsavel:'Maria Cristina da Silva dos Santos (mãe) — Tel.: (11) 96054-5551 — contato principal: a própria mãe' }
 ];
 ALUNOS.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
 function alunoPorNome(nome){ return ALUNOS.find(a=>a.nome===nome); }
@@ -1166,7 +1169,7 @@ function montarOpcoesAluno(sel){
   });
 }
 function resumoAlunoHtml(a){
-  return '<strong>'+escapeHtml(a.nome)+'</strong> — RA '+escapeHtml(a.ra)+' · nascimento '+escapeHtml(a.nasc)+' · '+escapeHtml(anoLabel(a.anoSerie)+' '+a.turma)+'<br>Elegibilidade: '+escapeHtml(a.elegibilidade);
+  return '<strong>'+escapeHtml(a.nome)+'</strong> — '+(a.ra?'RA '+escapeHtml(a.ra):'RA a informar')+' · nascimento '+escapeHtml(a.nasc)+' · '+escapeHtml(anoLabel(a.anoSerie)+' '+a.turma)+'<br>Elegibilidade: '+escapeHtml(a.elegibilidade);
 }
 
 const pAlunoSel = document.getElementById('p-aluno-select');
@@ -1257,10 +1260,10 @@ document.getElementById('e-gerar').addEventListener('click', ()=>{
 
 I - Das informações Gerais do Estudante:
 Nome do estudante: ${a.nome}
-Data de nascimento: ${a.nasc}    RA: ${a.ra} / SP
+Data de nascimento: ${a.nasc}    RA: ${a.ra ? a.ra+' / SP' : '________________'}
 Escola: ${escola}
 Ano/série: ${anoTurma}    Etapa: ${etapaTxt}
-Responsáveis: [Equipe: preencher com nome e telefone dos responsáveis, conforme cadastro/prontuário]
+Responsáveis: ${a.responsavel || '[Equipe: preencher com nome e telefone dos responsáveis, conforme cadastro/prontuário]'}
 
 Estudante elegível aos serviços da Educação Especial: ${a.elegibilidade}
 
