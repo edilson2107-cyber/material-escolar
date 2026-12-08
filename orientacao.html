@@ -365,6 +365,24 @@ const D = id => 'https://drive.google.com/uc?export=download&id=' + id;
 
 const FONTES = {
   in17:{t:'Instrução Normativa SGP nº 17/2026 (DOE 24/11/2026) – afastamento para outro órgão', u:'https://doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-17-de-23-de-novembro-de-2026-20261123112952092301206'},
+  res91:{t:'Resolução SEDUC nº 91, de 23/09/2026 (DOE 23/09/2026) – Avaliação de Capacidade Laboral (ACL) de contratados e comissionados no RGPS; revoga a Resolução DIPES de 26/03/2026', u:''},
+  portSGP24:{t:'Portaria SGP nº 24, de 04/12/2026 (DOE 07/12/2026) – revoga instruções UCRH 03/2016 (apuração preliminar) e 04/2016, 04/2017, 05/2017 e 05/2018 (insalubridade)', u:''},
+  sucor04:{t:'Portaria Conjunta SUCOR-SUPED nº 04, de 30/09/2026 – aplicação do SARESP e do Provão Paulista', u:''},
+  res114:{t:'Resoluções SEDUC nº 114 e 115/2026 (DOE 01/12/2026) – PEI e módulo das unidades (altera a Res. 162/2025)', u:''},
+  msAdm:{t:'Manual do Servidor DIPES – Exame Médico Admissional (atualizado em 21/09/2026)', u:'https://www.educacao.sp.gov.br/educacao/institucional/subsecretarias/subsecretariagestaocorporativa/diretorias_e_coordenadorias/diretoria_de_pessoas/manual_do_servidor_dipes/exame_medico_admin'},
+  msPer:{t:'Manual do Servidor DIPES – Exame Médico Periódico (atualizado em 21/09/2026)', u:'https://www.educacao.sp.gov.br/educacao/institucional/subsecretarias/subsecretariagestaocorporativa/diretorias_e_coordenadorias/diretoria_de_pessoas/manual_do_servidor_dipes/exame_medico_periodico'},
+  msAcl:{t:'Manual do Servidor DIPES – Licença médica de contratados e comissionados / ACL (atualizado em 19/10/2026)', u:'https://www.educacao.sp.gov.br/educacao/institucional/subsecretarias/subsecretariagestaocorporativa/diretorias_e_coordenadorias/diretoria_de_pessoas/manual_do_servidor_dipes/licenca_medica_contr_e_comis'},
+  ambAcl:{t:'Ambiental QVT – agendamento de ACL e exames (SEDUC)', u:'https://sistemas.ambientalqvt.com.br/seduc/#/acl'},
+  dng23:{t:'Governo de SP amplia para 180 dias a licença-maternidade das temporárias da LC 1.093/2009 (Despacho Normativo do Governador, DOE 09/03/2023)', u:'https://rapidonoar.com.br/governo-de-sp-amplia-para-180-dias-licenca-maternidade-das-servidoras-temporarias-do-estado'},
+  l15371:{t:'Lei federal nº 15.371/2026 – licença e salário-paternidade (vigência em 01/01/2027)', u:'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15371.htm'},
+  in21:{t:'Instrução Normativa SGP nº 21/2026 (02/12/2026) – licença por adoção ou guarda judicial para fins de adoção', u:'https://doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-21-de-2-de-dezembro-de-2026-20261202112952092331269'},
+  in15:{t:'Instrução Normativa SGP nº 15/2026 (04/11/2026)', u:'https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-15-de-4-de-novembro-de-2026-20261106112952092261024'},
+  d70273:{t:'Decreto nº 70.273/2025 – expediente de 2026, recesso de fim de ano e compensação', u:'https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-70273-23.12.2025.html'},
+  l9504:{t:'Lei federal nº 9.504/1997 – condutas vedadas em ano eleitoral (art. 73, V)', u:'https://www.planalto.gov.br/ccivil_03/leis/l9504.htm'},
+  estOrig:{t:'Lei nº 10.261/1968 (Estatuto) – texto na ALESP', u:'https://www.al.sp.gov.br/repositorio/legislacao/lei/1968/original-lei-10261-28.10.1968.html'},
+  doeQQ:{t:'DOE 16/07/2026 – Apostila do Chefe de Divisão de Vida Funcional: concessão de quinquênios (anexo com nomes)', u:'https://doe.sp.gov.br/executivo/secretaria-da-educacao/apostila-do-chefe-de-divisao-de-vida-funcional-concessao-de-quinquenio-202607151219722181984110'},
+  faleSeduc:{t:'Novo Portal de Atendimento “Fale com a SEDUC”', u:'https://novo-portal-atendimento-prod.powerappsportals.com/'},
+  simApos:{t:'SED – Simulador de aposentadoria', u:'https://sed.educacao.sp.gov.br/SedAposentadoria/Simulador/Index'},
   in18:{t:'Instrução Normativa SGP nº 18/2026 (DOE 24/11/2026) – agentes vinculados ao RGPS/INSS', u:'https://doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-18-de-23-de-novembro-de-2026-20261123112952092301229'},
   in19:{t:'Instrução Normativa SGP nº 19/2026 (DOE 24/11/2026) – consultas à SGP e à PGE', u:'https://doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-19-de-23-de-novembro-de-2026-20261123112952092301176'},
   cogefIta:{t:'URE Itararé – CTC: Instrução COGEF nº 01/2026 (DOE 16/07/2026) e tutorial do Portal', u:'https://www.educacao.sp.gov.br/ureitarare/estrutura/sepes/ctc'},
@@ -524,11 +542,14 @@ const DEMANDAS = [
     ['PDL na ALESP contra a Res. 8/2026','Pede a sustação da resolução — acompanhar','pdl8']
   ],
   atencao:[
+    ['erro','<strong>Período eleitoral:</strong> a DMOB/COMOB informou (05/11/2026) que continua vedada a contratação pela LC 1.093/2009 desde 04/07/2026 até a posse dos eleitos, em 2027, salvo exceção legal (ex.: decisão judicial). Base: Lei federal 9.504/1997, art. 73, V.'],
     ['erro','Documentação inautêntica impede o interessado de abrir contrato com a SEDUC por três anos (Res. 44/2024, com a redação da Res. 8/2026).'],
     ['ambar','A Res. SEDUC 8/2026 é alvo de projeto de decreto legislativo na ALESP, e a Res. 19/2026 é discutida judicialmente por entidade de classe. Acompanhe antes de aplicar regras novas de recontratação.'],
     ['ambar','Sistema de cadastro (Portalnet/SED) e canal de envio: <span class="verificar">confirmar</span> com a SEPES.']
-  ],
-  fontes:['bancoT','pdl8','email']
+  ,
+    ['azul','Contratado (Cat. O) que vai para outra escola: não precisa pedir desomologação do CPF; basta desatribuir o DI. Desbloqueio/desomologação de CPF dos demais: pedir à URE informando o CPF.'],
+    ['ambar','Alteração de vigência de contrato com data de 01/09/2026: informe o SEAPE por e-mail, que repassa à SEDUC. Não corrija por conta própria antes do retorno.']],
+  fontes:['bancoT','pdl8','email','l9504']
 },
 {
   id:'contratacao_aoe', tema:'admissao', ic:'🧑‍💼', setor:'SEPES (CECTD) / SEFREP', novo:true,
@@ -568,38 +589,44 @@ const DEMANDAS = [
     ['LC nº 683/1992, alterada pela LC nº 932/2002','Reserva de 5% das vagas para pessoas com deficiência','—']
   ],
   atencao:[
+    ['erro','<strong>Período eleitoral:</strong> a DMOB/COMOB informou (05/11/2026) que continua vedada a contratação pela LC 1.093/2009 desde 04/07/2026 até a posse dos eleitos, em 2027, salvo exceção legal (ex.: decisão judicial). Base: Lei federal 9.504/1997, art. 73, V.'],
     ['erro','Não contrate quem não está no contingente do Banco de Talentos divulgado pela URE: a análise documental é eliminatória.'],
     ['ambar','Parente até o 3º grau de alguém da equipe gestora não pode ser contratado (Decreto 54.376/2009).'],
     ['ambar','Valor dos vencimentos e intervalo entre contratos: <span class="verificar">confirmar</span> com a CECTD antes de publicar o edital.'],
     ['azul','ASE (Agente de Serviços Escolares) usa o mesmo modelo de CTD; confirme com a SEPES se há seleção aberta para essa função.']
-  ],
-  fontes:['edAOE','edAOEsp','contAOE','bancoT']
+  ,
+    ['ambar','AOE de Educação Especial contratado: o 4º módulo do curso é obrigatório.']],
+  fontes:['edAOE','edAOEsp','contAOE','bancoT','l9504']
 },
 {
   id:'aso', tema:'admissao', ic:'🩺', setor:'SEPES',
   titulo:'Exame admissional (ASO)',
-  curto:'O que o atestado precisa conter e o prazo para informar o RH central.',
+  curto:'O GOE agenda o exame na Ambiental QVT; o exercício só começa com o ASO “apto”.',
   publico:['cato','eventual','qae','efetivo','ofa'],
   chaves:'aso exame admissional atestado saude ocupacional clinica esocial medico apto inapto',
-  resumo:'Com o fim do contrato da SEDUC com a empresa de exames, o candidato faz o exame admissional em clínica particular, por conta própria. O ASO precisa trazer dados mínimos para o eSocial, e a escola informa o RH central (DIPES) pelo formulário indicado pela URE, em até 3 dias após o exame.',
+  resumo:'O exame admissional é feito antes da contratação temporária ou da nomeação em comissão (LC 1.093/2009, art. 4º, I e II). Pelo Manual do Servidor da DIPES (atualizado em 21/09/2026), a SEDUC tem convênio com a Ambiental QVT e, para quem vai trabalhar na escola, quem agenda é o GOE. Sem ASO ou com parecer “inapto”, não há contratação. O exame não tem custo para o candidato.',
   passos:[
-    ['Entregue a orientação impressa ao candidato','Ela lista o que o ASO deve conter: dados do trabalhador, do empregador (URE e CNPJ), tipo de exame, conclusão e médico.'],
-    ['Confira o ASO recebido','Nome completo, função, URE contratante com CNPJ, endereço da escola, “Admissional”, apto/inapto, nome/assinatura/CRM do médico e data de emissão.'],
-    ['Informe o RH central em até 3 dias','Preencha o formulário do ASO indicado pela URE e anexe o exame. O prazo evita multa no eSocial e prejuízo ao servidor.'],
-    ['Só então autorize o exercício','A data de início do contrato não pode ser anterior à emissão do ASO.']
+    ['Agende na Ambiental QVT','O GOE agenda o exame no sistema da Ambiental QVT, conveniada da SEDUC. O candidato recebe data, horário e local por WhatsApp.'],
+    ['Oriente o candidato','Comparecer com 30 minutos de antecedência, com documento de identificação. Reagendamento só uma vez, pedido antes da data; falta sem aviso exige justificativa à escola/URE.'],
+    ['Receba o ASO','O ASO sai em formato digital e fica disponível para a escola e a URE no sistema de agendamento. Confira se a conclusão é “apto”.'],
+    ['Só então autorize o exercício','A data de início do contrato não pode ser anterior à emissão do ASO. Sem ASO ou com “inapto”, não há contratação.'],
+    ['Novo contrato?','Exame admissional é para novo vínculo. Contratado que só está em interrupção de exercício e volta a ter aulas no mesmo contrato não faz novo admissional (orientação repassada às escolas; na dúvida, consulte a SEPES).']
   ],
   docs:['ASO com conclusão “apto”','Nome e CRM do médico examinador','Nome e CRM do médico coordenador do PCMSO','URE contratante e CNPJ','Nome e endereço da escola','Data de emissão'],
   modelos:[
     m('Exames admissionais – ASO (URE Sul 1).pdf','1czoR3G77tRTbsYsmPZB4tf9VZ7dpQesW','usar',''),
     m('ASO – Modelo de atestado admissional','1E5PmYTs9Kyw47NuKEy1RWeqorXbqIybU','usar','')
   ],
-  leis:[['Comunicado do RH central sobre exames admissionais (arquivo original da pasta)','Exame em clínica particular; formulário para eSocial em até 3 dias','—']],
+  leis:[
+    ['LC nº 1.093/2009, art. 4º, I e II','Aptidão física e mental como condição para contratar','—'],
+    ['Manual do Servidor DIPES – Exame Médico Admissional','Agendamento pelo GOE na Ambiental QVT; reagendamento único; ASO digital','msAdm']
+  ],
   atencao:[
     ['azul','Para quem está no INSS (Cat. O, Lei 500 no RGPS, comissionado), a aptidão para o ingresso é comprovada por atestado de médico com CRM e não depende de perícia do INSS (Instrução Normativa SGP nº 18/2026, art. 23).'],
-    ['ambar','Os arquivos antigos da pasta davam dois prazos de validade para o ASO (30 dias e 3 meses). Pergunte à SEPES qual prazo ela aceita entre o exame e o início do exercício. <span class="verificar">confirmar</span>'],
-    ['ambar','O link do formulário do ASO muda. Peça o link atual à SEPES antes de enviar.']
+    ['ambar','A orientação antiga (exame em clínica particular e formulário para o RH em 3 dias) foi substituída pelo agendamento na Ambiental QVT, conforme o Manual do Servidor da DIPES (21/09/2026). Os modelos da pasta ficam só como referência.'],
+    ['azul','Contato da DSOC/DIPES (saúde ocupacional): psos@educacao.sp.gov.br ou (11) 3351-0002.']
   ],
-  fontes:['in18']
+  fontes:['msAdm','msPer','ambAcl','in18']
 },
 {
   id:'declaracoes', tema:'admissao', ic:'✍️', setor:'SEPES',
@@ -645,7 +672,8 @@ const DEMANDAS = [
     ['Decreto nº 41.915/1997','Análise de legalidade e compatibilidade; publicação antes da posse/exercício','d41915'],
     ['Emenda Constitucional nº 138/2025','Ampliou as hipóteses de acúmulo — ver orientação da URE','acum']
   ],
-  atencao:[['ambar','A EC 138/2025 ampliou as possibilidades de acúmulo; peça à URE a orientação atualizada antes de negar um caso novo.']],
+  atencao:[['ambar','A EC 138/2025 ampliou as possibilidades de acúmulo; peça à URE a orientação atualizada antes de negar um caso novo.'],
+    ['azul','Atribuição na Prefeitura: o professor leva a declaração de horário da escola estadual. Confirmado o acúmulo, monte o processo e envie à URE somente a lauda.']],
   fontes:['acum','d41915']
 },
 {
@@ -680,7 +708,8 @@ const DEMANDAS = [
         ['Docente: até 3 anos, podendo ser prorrogado até o último dia letivo do ano em que vencem os 3 anos','Art. 7º, § 1º (LC 1.277/2015)','lc1093c'],
         ['Demais funções (AOE, ASE): até 12 meses','Art. 7º, caput (LC 1.132/2011)','lc1093c'],
         ['Findo o prazo, o contrato está automaticamente extinto','Art. 7º, § 3º','lc1093c'],
-        ['Sem aulas atribuídas, os direitos e obrigações ficam suspensos; o contrato não acaba por isso','Art. 7º, § 2º','lc1093c']
+        ['Sem aulas atribuídas, os direitos e obrigações ficam suspensos; o contrato não acaba por isso','Art. 7º, § 2º','lc1093c'],
+        ['Contratos de 2023 que completam 3 anos em 2026: data fim da associação = <b>18/12/2026</b> (último dia letivo); vigência da extinção = <b>19/12/2026</b>, mesmo sendo sábado','Orientação repassada às escolas da URE Sul 1 (nov/2026), coerente com o art. 7º, § 1º e § 3º: o contrato vai até o último dia letivo e se extingue sozinho no dia seguinte','lc1093c']
       ]},
       {tipo:'limite', titulo:'Extinção antes do prazo', sub:'Hipóteses do art. 8º', itens:[
         ['I – a pedido do contratado','Art. 8º, I – sem indenização (§ 1º)','lc1093c'],
@@ -701,9 +730,11 @@ const DEMANDAS = [
       'Tratar como extinção a falta de aulas atribuídas: nesse caso o contrato fica suspenso (art. 7º, § 2º).',
       'Extinguir por descumprimento sem a notificação e o prazo de defesa de 3 dias úteis (art. 8º, § 3º).',
       'Lançar indenização em hipótese diferente da conveniência da Administração (art. 8º, §§ 1º e 2º).'
-    ],
+    ,
+    ['erro','<strong>Até 18/12/2026:</strong> confira um a um os contratos de 2023. Onde houver estabilidade provisória (ex.: gestante), lance a estabilidade no PortalNet para o contrato não ser extinto por engano em 19/12.'],
+    ['azul','Não foi confirmada a necessidade de lauda para a extinção a pedido.']],
     confirmar:[
-      'Data a registrar como “Data da Extinção” quando o último dia letivo cai numa sexta-feira (a própria sexta, o sábado ou a segunda-feira): não localizei norma ou orientação escrita da SEDUC sobre isso. A lei diz só que o contrato se extingue ao fim do prazo (art. 7º, § 3º). Confirme com o SEFREP/SEPES da URE antes de lançar.'
+      'Data de assinatura dos documentos quando a vigência da extinção cai em sábado: há escolas usando o 1º dia útil seguinte (21/12/2026) só para a assinatura, sem mudar a vigência de 19/12/2026. Não localizei norma escrita sobre a data da assinatura: siga o que o SEFREP indicar.'
     ]
   },
   fontes:['lc1093c']
@@ -742,7 +773,10 @@ const DEMANDAS = [
   atencao:[
     ['erro','Revisar as certidões que desconsideraram 28/05/2020 a 31/12/2021 (recontagem integral). Os atrasados dependem de lei específica.'],
     ['ambar','Pecúnia: as normas falam em pedido 3 meses antes do mês de aniversário, e orientações da SEDUC falam em 4 meses. <span class="verificar">confirmar</span> com a URE.'],
-    ['ambar','Docente afastado por mais de 15 dias precisa de carta do substituto; em PEI, ofício do diretor.']
+    ['ambar','Docente afastado por mais de 15 dias precisa de carta do substituto; em PEI, ofício do diretor.'],
+    ['azul','<strong>Canais da URE Sul 1 informados às escolas em 2026:</strong> pecúnia → pecunia-diretoria-sul1@outlook.com; gozo (lauda) → lauda-licencapremio-nfp@outlook.com. Confirme com a SEAPE antes de enviar, pois os endereços podem mudar.'],
+    ['azul','Fundamento usado na certidão (texto circulado na URE em set/2026): “arts. 209 e 213 da Lei 10.261/68, alterados pela LC 857/99, e LC 644/89, com a redação da LC 1.048/2008, da LC 226/2026 e do Decreto 70.396/2026”. Confira com o modelo da SEAPE.'],
+    ['ambar','A Instrução Normativa SGP nº 15, de 04/11/2026, trouxe novos pedidos feitos pelo próprio servidor no SOU. Escolas relatam que o pedido de fruição da licença-prêmio passou a aparecer lá. Não consegui ler o texto oficial: leia a IN e confirme com a SEAPE antes de mudar o fluxo. <span class="verificar">confirmar</span>']
   ],
   regras:{
     titulo:'O que conta e o que não conta no bloco de 5 anos',
@@ -792,13 +826,16 @@ const DEMANDAS = [
       'Pular o período de 28/05/2020 a 31/12/2021: desde 13/01/2026 ele conta. Certidões que o pularam precisam de revisão.',
       'Lançar como ausência a folga do TRE, a licença-gestante, a licença-paternidade ou a licença-adoção: todas são exercício (art. 78).',
       'Esquecer que uma única penalidade no período impede o bloco (art. 209).'
-    ],
+    ,
+    ['azul','Depois da publicação do gozo, a licença-prêmio é apontada no GDAENET, no mesmo lugar da licença-saúde, com o código 009; só então aparece na SED. Se não aparecer na SED, confira primeiro o GDAENET.'],
+    ['azul','Pecúnia vai pelo e-mail da pecúnia, não pelo SEI. Pedido de gozo enviado à lauda: procure a publicação no DOE antes de reenviar.']],
     confirmar:[
       'A data em que começa o novo bloco depois de uma interrupção: não localizei norma ou orientação escrita. Confirme com a SEAPE da URE antes de emitir a certidão.',
+      'Tempo de docente eventual no bloco: escolas relatam que o SEFREP confirmou que conta (out/2026), mas não localizei o ato. Peça a orientação por escrito antes de incluir.',
       'Recontagem do período 2020–2021 junto com a regra da LC 1.361/2021: a ALESP (outro Poder) suspendeu as próprias retificações para analisar o tema. Siga a orientação da URE/DIPES.'
     ]
   },
-  fontes:['lp26','lpTab','lpCert','pa36','est10261','l18473','lc1041c','treTce','lc226']
+  fontes:['lp26','lpTab','lpCert','pa36','est10261','l18473','lc1041c','treTce','lc226','in15']
 },
 {
   id:'ctc', tema:'saida', ic:'📜', setor:'SEAPE', novo:true,
@@ -887,7 +924,7 @@ const DEMANDAS = [
   ],
   atencao:[
     ['azul','O checklist orienta e confere a instrução; não substitui a análise de mérito nem a autorização legal do afastamento (IN 17, art. 1º, parágrafo único, e art. 7º).'],
-    ['ambar','A documentação da apuração preliminar só é exigida quando há circunstâncias que justificam a apuração (IN 17, art. 5º, parágrafo único).']
+    ['ambar','A documentação da apuração preliminar só é exigida quando há circunstâncias que justificam a apuração (IN 17, art. 5º, parágrafo único). A apuração preliminar segue o Decreto 69.122/2024; a antiga Instrução UCRH 03/2016 foi revogada pela Portaria SGP nº 24/2026.']
   ],
   fontes:['in17']
 },
@@ -995,8 +1032,10 @@ const DEMANDAS = [
   atencao:[
     ['ambar','“Mapa de aulas do GDAE”: hoje os dados ficam na SED. <span class="verificar">confirmar</span> qual relatório anexar.'],
     ['ambar','Código 056 no BFE para a cessação após 90 dias: <span class="verificar">confirmar</span> se continua o mesmo.']
-  ],
-  fontes:['aposSP']
+  ,
+    ['azul','Simule no Simulador de Aposentadoria da SED e confira com a CONTDRHU; a Ficha 100 atualizada ajuda a conferir no PortalNet. A aposentadoria tramita em processo físico.'],
+    ['azul','Não espere o quinquênio ser pago para dar andamento: anote no despacho do quinquênio que há aposentadoria em curso.']],
+  fontes:['aposSP','simApos']
 },
 {
   id:'ferias_sistema', tema:'ausencias', ic:'🖥️', setor:'SEFREP', novo:true,
@@ -1006,11 +1045,11 @@ const DEMANDAS = [
   chaves:'sipaf bif portalnet escala aoe agentes ferias programacao aviso de ferias boletim informativo ferias terco 1/3 adicional ferias e-folha efolha homologar homologacao ferias sistema rejeicao rejeitado',
   resumo:'O pagamento das férias depende do sistema. Para servidores administrativos (QAE/QSE) e equipe gestora, a escola monta a escala anual, a URE homologa e a escola digita e aponta mês a mês no SIPAF (Sistema de Programação e Apontamento de Férias, dentro do Portalnet). Para docentes, CGP e PEC, as férias seguem o calendário escolar e vão por arquivo automático, o BIF (Boletim Informativo de Férias); a escola só confere e corrige o que faltar pelo Formulário 05. Essas tarefas são atribuição da secretaria da escola (Res. SE 52/2011, art. 3º, X).',
   passos:[
-    ['Tenha o perfil SIPAF','O acesso é pelo Portalnet. Se a opção SIPAF não aparecer, peça o perfil ao Administrador de Segurança na SETEC da URE.'],
+    ['Tenha o perfil SIPAF','Desde nov/2026 o SIPAF fica na SED: Início › Recursos Humanos › SIPAF › Programação de Férias › Programação de Férias – Não Docente. Se a opção não aparecer, peça o perfil à SETEC da URE.'],
     ['Monte a escala anual (administrativos)','Não inclua docentes, CGP nem PEC. O Diretor de Escola tem escala própria, assinada pela URE.'],
-    ['Envie a escala pelo SEI para homologação','Ofício do Diretor pedindo homologação, com a escala assinada, no prazo do cronograma da URE (em geral, out/nov do ano anterior).'],
-    ['Digite a programação no SIPAF','Portalnet › SIPAF › Programação/Agendamento de Férias – Não Docente, dentro da janela aberta pela URE. A URE homologa no sistema.'],
-    ['Aponte todo mês','Portalnet › SIPAF › Apontamento – Não Docente: aponte as férias que começam no mês, no cronograma da folha. Sem apontamento, não há pagamento.'],
+    ['Envie a escala pelo SEI para homologação','Ofício do Diretor pedindo homologação, com a escala assinada, no prazo do cronograma da URE (em geral, out/nov do ano anterior). Depois do despacho de homologação, a escala vai ao SEFREP.'],
+    ['Digite a programação no SIPAF','Na SED, no caminho acima, dentro da janela aberta pela URE. A homologação no SEI não basta: o período precisa estar homologado também no sistema.'],
+    ['Aponte todo mês','No SIPAF, aponte as férias que começam no mês, no cronograma da folha. Só é possível apontar férias já homologadas no sistema. Sem apontamento, não há pagamento. Confira no histórico (última coluna da tela).'],
     ['Entregue o Aviso de Férias','Imprima o aviso no SIPAF, colha a assinatura da direção e entregue ao servidor com 30 dias de antecedência.'],
     ['Docentes: confira o BIF','Antes de janeiro e julho, a URE divulga o arquivo do BIF. Confira se todos que têm direito estão lá. Quem falta: Formulário 05 + consulta PAPC, para lançamento pelo e-Folha.'],
     ['Mudou algo?','Administrativo antes do pagamento: altere o SIPAF e mande nova escala no SEI. Depois do pagamento ou docente: Formulário 05 anulando o período errado e informando o certo.'],
@@ -1022,32 +1061,36 @@ const DEMANDAS = [
     m('Férias – Requerimento de férias do diretor','1ikFvBgfcPUSuw0W50OEnWs91xvfCMi5-','usar','')
   ],
   leis:[
-    ['Lei nº 10.261/1968, arts. 176 a 180','30 dias (20 se mais de 10 ausências no ano anterior); um ou dois períodos iguais','est'],
+    ['Lei nº 10.261/1968, arts. 176 a 180','30 dias; 20 se, no ano anterior, houver mais de 10 ausências somando faltas justificadas, injustificadas e as licenças do art. 181, IV, VI e VII (pessoa da família, interesses particulares e acompanhar cônjuge). Licença para tratamento de saúde não entra nessa conta (art. 176, § 3º)','estOrig'],
     ['Decreto nº 70.435/2026, art. 5º','Férias que coincidem com licença: reprogramar ou adiar até 60 dias','fer26'],
     ['Res. SE nº 52/2011, art. 3º, X','Escala anual, conferência do BIF e digitação no SIPAF são atribuições da secretaria','res52'],
     ['Resolução do calendário escolar do ano','Períodos de férias docentes (2026: 02 a 16/01 e 07 a 21/07)','ferOri26']
   ],
   atencao:[
     ['erro','Férias não apontadas no SIPAF no mês certo não são pagas. Coloque o apontamento na rotina mensal.'],
+    ['azul','CGP (afastamento 411): as férias são registradas pelo SIPAF e não aparecem no BIF (orientação do SEPES da URE Sul 1, 24/11/2026). Inclusão do CGP na escala anual: há orientações divergentes entre supervisores; confirme com a sua supervisão.'],
+    ['azul','Contratado (Cat. O) com férias em dezembro: escolas foram orientadas a informar o SEFREP por e-mail, com os dados do professor e o período. Confirme o canal com o SEFREP.'],
     ['ambar','Docente em licença-saúde ou licença-prêmio no período de férias do calendário goza as férias no retorno: Formulário 05 anulando o período original e outro para o novo período.'],
     ['ambar','Contratado (Cat. O) que ainda não completou 12 meses não tem férias em janeiro: fica em recesso, sem o 1/3. A 1ª parcela vem depois, por Formulário 05.'],
     ['azul','Prazos de digitação, apontamento e envio do F05 mudam a cada ano: <span class="verificar">confirmar</span> o cronograma da SEFREP.']
-  ],
-  fontes:['ferOri26','cepag24','bif832','esc616','sipafAt','circ22','res52']
+  ,
+    ['ambar','Férias de contratado: consulte no PortalNet/SIPAF se já foram usufruídas. Relato entre colegas, confirme com o setor: 15 dias em dezembro, pegando o recesso, e os outros 15 a critério da direção, evitando todos os contratados na mesma data. <span class="verificar">confirmar</span>'],
+    ['azul','Servidor que não veio na planilha de férias 2027 ou AOE novo aparecendo para digitação: deixe em branco e sinalize ao SEFREP, em vez de lançar errado.']],
+  fontes:['ferOri26','cepag24','bif832','esc616','sipafAt','circ22','res52','estOrig']
 },
 {
   id:'licenca_saude', tema:'ausencias', ic:'🏥', setor:'SEFREP / SEAPE', novo:true,
   titulo:'Licença para tratamento de saúde e perícia',
   curto:'Atestado, prazo de 1 dia útil, perícia do DPME ou dispensa; Cat. O pela ACL.',
   publico:['efetivo','ofa','qae','gestor','cato'],
-  chaves:'licenca saude lts licenca medica pericia dpme atestado afastamento doente doenca tratamento agendamento dispensa pericia acl capacidade laboral cat o inss pessoa da familia acompanhar familiar ambiental',
+  chaves:'acl avaliacao de capacidade laboral resolucao 91 ambiental licenca saude lts licenca medica pericia dpme atestado afastamento doente doenca tratamento agendamento dispensa pericia acl capacidade laboral cat o inss pessoa da familia acompanhar familiar ambiental',
   resumo:'O Regulamento de Perícias Médicas (Decreto 69.234/2024) manda o servidor pedir o agendamento da perícia até o 1º dia útil seguinte ao atestado. Afastamentos de até 5 dias, somando no máximo 15 dias em 12 meses, podem ser dispensados de perícia, se o atestado for do IAMSPE (próprio ou credenciado) ou da rede pública e for apresentado no prazo. A licença sai publicada no DOE. Contratados (Cat. O) seguem outro fluxo: Avaliação de Capacidade Laboral (ACL) e INSS.',
   passos:[
     ['Receba o atestado no prazo','Até o 1º dia útil seguinte ao início do afastamento. Confira emissor (IAMSPE, credenciado ou rede pública), dias e identificação do médico.'],
     ['Até 5 dias: veja se dispensa perícia','Até 5 dias corridos, no limite de 15 dias somados em um ano, o atestado é registrado no sistema da perícia e dispensa a ida ao DPME.'],
     ['Mais que isso: agende a perícia','O agendamento é pedido até o 1º dia útil após o atestado. A licença começa na data da requisição (pode retroagir 3 dias, ou 10 se internado).'],
     ['Pessoa da família','Cônjuge/companheiro ou parente até 2º grau. O familiar vai à perícia com o servidor. Limite de 20 meses para o mesmo familiar e a mesma doença; a escola controla.'],
-    ['Contratado (Cat. O)','Não vai ao DPME: passa pela Avaliação de Capacidade Laboral (ACL) e, acima de 15 dias, pelo INSS. Siga o fluxo de ACL da SEPES.'],
+    ['Contratado (Cat. O) – ACL','Não vai ao DPME. Pela Resolução SEDUC nº 91/2026, atestado médico ou odontológico de mais de 1 dia exige ACL (Avaliação de Capacidade Laboral). O próprio servidor agenda no site da Ambiental QVT até o 1º dia útil após o atestado e comparece com o atestado original e os exames. Depois do parecer, insere o resultado no SOU.SP até o 1º dia útil seguinte. Até 15 dias a escola publica; a partir do 16º, é o INSS.'],
     ['Lance na frequência','Registre a licença no BFE. Se negada, os dias viram faltas e o servidor deve reassumir.'],
     ['Acompanhe a publicação','A decisão sai no DOE (dias, início, enquadramento). Guarde a publicação no prontuário.']
   ],
@@ -1059,29 +1102,41 @@ const DEMANDAS = [
   leis:[
     ['Decreto nº 69.234/2024, arts. 15 a 20 e 36','Prazo do agendamento, dispensa de perícia, pessoa da família, início da licença','d69234'],
     ['Lei nº 10.261/1968, art. 191','Licença para tratamento de saúde','est'],
-    ['ACL — Avaliação de Capacidade Laboral','Fluxo para contratados Cat. O (AOE e docentes) desde 01/09/2025','aclCatO']
+    ['ACL — Avaliação de Capacidade Laboral','Fluxo para contratados Cat. O (AOE e docentes) desde 01/09/2025','aclCatO'],
+    ['Resolução SEDUC nº 91/2026 (DOE 23/09/2026)','ACL de contratados (LC 1.093/2009) e comissionados no RGPS; revoga a Resolução DIPES de 26/03/2026','—'],
+    ['Manual do Servidor DIPES – Licença médica de contratados e comissionados','Agendamento pelo servidor na Ambiental QVT; parecer “concede” ou “não concede”, sem recurso; resultado no SOU.SP','msAcl']
   ],
   atencao:[
     ['azul','Contratado (Cat. O), Lei 500 no INSS e comissionado seguem a Instrução Normativa SGP nº 18/2026: até 15 dias o órgão paga e registra; depois, o benefício é do INSS. Veja o tema “Contratado (Cat. O)… INSS”.'],
     ['erro','Sem atestado no prazo, a perícia passa a ser obrigatória e as ausências podem virar faltas injustificadas.'],
     ['ambar','Quem não comparece à perícia tem o pagamento suspenso pela unidade (Decreto 69.234/2024).'],
-    ['azul','Sistema e e-mail para registrar a dispensa de perícia: <span class="verificar">confirmar</span> com a SEFREP da URE Sul 1.']
-  ],
-  fontes:['d69234','aclCatO','aclSeduc','est','in18']
+    ['azul','Sistema e e-mail para registrar a dispensa de perícia: <span class="verificar">confirmar</span> com a SEFREP da URE Sul 1.'],
+    ['ambar','Contratado: a ACL “não concede” não admite reconsideração nem recurso, e as ausências viram faltas injustificadas (Manual DIPES). Efetivo/OFA com licença negada no DPME: o recurso é feito pelo próprio servidor no site do DPME, área do servidor (o e-mail do cadastro deve ser igual ao da SED para gerar senha).'],
+    ['azul','Códigos do BFE (tabela oficial): 361 – auxílio-doença RGPS até 15 dias (contratado); 375 – faltas injustificadas por licença negada.'],
+    ['azul','Ambiental QVT (agendamento): site da ACL nas fontes; atendimento presencial na R. Itapeva, 500 – Bela Vista, tel. (11) 3586-8366 (informado às escolas em out/2026).']
+  ,
+    ['erro','<strong>ACL (Res. SEDUC 91/2026):</strong> falta ao agendamento não gera novo agendamento, salvo caso fortuito ou força maior comprovado; documentação errada, incompleta ou ilegível também não permite refazer. O parecer não admite recurso nem reconsideração, só pedido de esclarecimento, sem efeito suspensivo.'],
+    ['azul','Papel da escola na ACL: orientar prazos e procedimentos, conferir se o atestado chegou no prazo, dar ciência ao servidor do agendamento e do comparecimento, identificar afastamentos sucessivos ou recorrentes, publicar e arquivar tudo no prontuário. Internação que impeça a ACL: a escola envia a documentação à DIPES logo após a alta; isso não dispensa a ACL. A ACL não se aplica à falta médica nem à falta médica parcial (LC 1.041/2008).'],
+    ['azul','O pedido de licença vai pelo SOU.SP e a perícia precisa ser marcada. Reconsideração: pedida pelo próprio servidor. Nova Junta Médica por não comparecimento: no e-Sisla, opção “Solicitação de JM”.'],
+    ['azul','Ato da licença: publicada pela escola, é portaria; publicada pelo DPME, é despacho.'],
+    ['ambar','Contratado (Cat. O) não tem licença por doença em pessoa da família, nem auxílio por doença de familiar (respostas repassadas às escolas). <span class="verificar">confirmar</span>']],
+  fontes:['d69234','aclCatO','aclSeduc','est','in18','msAcl','ambAcl','res91']
 },
 {
   id:'licenca_parental', tema:'ausencias', ic:'👶', setor:'SEAPE / SEFREP', novo:true,
   titulo:'Licença-gestante, paternidade e adoção',
-  curto:'180 dias para a gestante, sem perícia; 5 dias de paternidade; adoção.',
+  curto:'Gestante 180 dias (também para contratada); paternidade 20 dias (efetivo/OFA) ou 5 (Cat. O); adoção.',
   publico:['efetivo','ofa','qae','gestor','cato'],
   chaves:'gestante maternidade licenca gestante gravida gravidez parto bebe nascimento paternidade pai adocao adotante guarda 180 dias licenca maternidade',
-  resumo:'A licença à gestante é de 180 dias (Lei 10.261/1968, art. 198, com a LC 1.054/2008) e, pelo Decreto 69.234/2024, é concedida direto pelo órgão de pessoal, sem perícia. Em gravidez de alto risco, o afastamento antes do parto é licença para tratamento de saúde, separada. A licença-paternidade é de 5 dias (art. 78, XVI). A LC 1.054/2008 também prevê 180 dias por adoção.',
+  resumo:'A licença à gestante é de 180 dias (Lei 10.261/1968, art. 198, com a LC 1.054/2008) e, pelo Decreto 69.234/2024, é concedida direto pelo órgão de pessoal, sem perícia. Em gravidez de alto risco, o afastamento antes do parto é licença para tratamento de saúde, separada. A licença-paternidade do servidor estadual passou a 20 dias com a Lei 18.473, de 03/06/2026 (Estatuto, art. 198-A); para o contratado (Cat. O), a SEDUC informou que continuam 5 dias. A LC 1.054/2008 também prevê 180 dias por adoção. Contratadas da LC 1.093/2009 têm 180 dias por extensão administrativa (Despacho Normativo do Governador, 09/03/2023).',
   passos:[
     ['Receba o documento','Atestado com a data provável do parto ou certidão de nascimento; na adoção, o termo de guarda ou adoção.'],
     ['Defina o início','A partir do parto ou da data indicada pelo médico. Gravidez de alto risco antes disso é licença-saúde (perícia).'],
     ['Envie à URE para publicação','Ofício com os documentos, pelo SEI, à SEAPE/SEFREP.'],
     ['Lance na frequência','Registre a licença no BFE do mês e ajuste substituições.'],
-    ['Paternidade','5 dias a partir do nascimento: lance como afastamento com a certidão de nascimento.'],
+    ['Paternidade','Efetivo ou OFA: 20 dias (Lei 18.473/2026). Contratado (Cat. O): 5 dias, código 059. Conte a partir do nascimento e arquive a certidão.'],
+    ['Códigos no BFE (tabela oficial)','279 – gestante estatutária (até 180 dias); 137 – maternidade CLT/RGPS (120 dias); 402 – prorrogação para contratada da LC 1.093/2009 até 180 dias; 296 – prorrogação a partir do 121º dia para servidora no INSS (Lei 500); 059 – paternidade.'],
+    ['Licença-maternidade não é interrupção de exercício','Não encerre a vigência das aulas: elas são atribuídas em substituição a outro professor durante a licença.'],
     ['Programe as férias','Se a licença coincidir com as férias, elas são reprogramadas (Decreto 70.435/2026).']
   ],
   docs:['Atestado médico ou certidão de nascimento','Termo de guarda/adoção (adoção)','Publicação no DOE'],
@@ -1089,15 +1144,20 @@ const DEMANDAS = [
     m('F04 – Comunicado de ocorrência','14tN-hmxunGhIQduRLj9UYs8VroYoc5K2','usar','')
   ],
   leis:[
-    ['Lei nº 10.261/1968, art. 198, e LC nº 1.054/2008','Gestante 180 dias; paternidade 5 dias; adoção 180 dias','lc1054'],
+    ['Lei nº 10.261/1968, art. 198, e LC nº 1.054/2008','Gestante 180 dias; adoção 180 dias','lc1054'],
+    ['Lei nº 18.473/2026 (Estatuto, art. 198-A)','Paternidade de 20 dias para o servidor estadual','l18473'],
+    ['Despacho Normativo do Governador (DOE 09/03/2023)','Licença-maternidade de 180 dias estendida às contratadas da LC 1.093/2009','dng23'],
+    ['Instrução Normativa SGP nº 21/2026','Procedimentos da licença por adoção ou guarda judicial','in21'],
     ['Decreto nº 69.234/2024, arts. 21 a 23','Gestante concedida sem perícia; alto risco é licença-saúde','d69234']
   ],
   atencao:[
-    ['ambar','Contratada (Cat. O) é segurada do INSS: salário-maternidade em regra de 120 dias, decidido pelo INSS (Instrução Normativa SGP nº 18/2026, art. 14). A licença complementar até 180 dias do art. 20 depende do vínculo: <span class="verificar">confirmar</span> com a SEPES.'],
+    ['azul','Contratada (Cat. O): 120 dias de salário-maternidade pelo INSS (IN SGP 18/2026, art. 14) e prorrogação até 180 dias, estendida às temporárias da LC 1.093/2009 por Despacho Normativo do Governador de 09/03/2023 (código 402 do BFE). Em 2026 a URE publicou licenças de contratadas com 180 dias. Algumas escolas lançaram os 60 dias finais com o 296, que a tabela reserva à servidora da Lei 500 no INSS: confirme o código com o SEFREP.'],
+    ['ambar','A Lei federal 15.371/2026 cria, a partir de 01/01/2027, licença e salário-paternidade de 10 dias para empregados e segurados do INSS (15 em 2028; 20 em 2029, se cumprida a meta fiscal). Se e como isso alcança o contratado Cat. O depende de orientação da SEDUC. <span class="verificar">confirmar</span>'],
+    ['azul','Adoção: a Instrução Normativa SGP nº 21, de 02/12/2026, dispõe sobre os procedimentos da licença por adoção ou guarda judicial para fins de adoção. Consulte o texto antes de instruir o pedido.'],
     ['azul','Admitida pela Lei 500 após 02/06/2007: licença à gestante de 180 dias (IN SGP 18/2026, art. 19).'],
     ['azul','Licença-paternidade do servidor estadual: 20 dias desde a Lei 18.473, de 03/06/2026 (Estatuto, art. 198-A).']
   ],
-  fontes:['lc1054','d69234','in18']
+  fontes:['lc1054','d69234','in18','l18473','dng23','l15371','in21']
 },
 {
   id:'gala_nojo', tema:'ausencias', ic:'🕊️', setor:'SEFREP',
@@ -1119,7 +1179,11 @@ const DEMANDAS = [
     ['Lei nº 10.261/1968, art. 78','Gala e nojo como efetivo exercício','est'],
     ['LC nº 318/1983','Nojo de 2 dias: avós, netos, sogros, padrasto, madrasta','lc318']
   ],
-  atencao:[['azul','Para contratado (Cat. O), confirme o código de lançamento com a SEFREP.']],
+  atencao:[
+    ['erro','Tios, primos e cunhados não estão na lista: falecimento deles não dá nojo.'],
+    ['azul','Códigos do BFE: 037 casamento; 038 nojo; 149 sogro(a)/padrasto/madrasta; 225 avós/netos.'],
+    ['azul','Contratado (Cat. O): escolas relatam 2 dias de nojo, mas não localizei o ato. Confirme dias e código com a SEFREP. <span class="verificar">confirmar</span>']
+  ],
   fontes:['est','lc318','tabAus']
 },
 {
@@ -1151,9 +1215,14 @@ const DEMANDAS = [
   atencao:[
     ['erro','Não existe formulário para cobrar atrasados do período de 28/05/2020 a 31/12/2021. O Decreto 70.396/2026 condiciona esse pagamento a lei específica.'],
     ['ambar','Diferenças de outros motivos (ex.: concessão publicada com data anterior ao pagamento) entram pela verificação de pagamento. A URE confirma o que é devido.'],
-    ['azul','Valores pedidos na Justiça seguem outro caminho e não passam pela escola.']
-  ],
-  fontes:['d70396','sggd226','d52833','res108','formAme','cart8']
+    ['azul','Valores pedidos na Justiça seguem outro caminho e não passam pela escola.'],
+    ['azul','Consulta: a apostila de concessão de quinquênios publicada no DOE de 16/07/2026 (com retificação em 17/07) traz o anexo com os nomes. Processo de quinquênio vai pelo SEI ao SEFREP.'],
+    ['azul','Escolas observam que quinquênios recentes saíram publicados sem envio de documentos quando PortalNet, BFE e Ficha 100 estavam corretos. Antes de abrir processo, confira esses três.']
+  ,
+    ['azul','Regra citada para o descongelamento: retroativo a 13/01/2026. Quem recebeu só a partir de março, ou não recebeu janeiro e fevereiro, foi incluído no levantamento do SEPES (e-mail de 23/09/2026, “ATS/Sexta Parte”). Dúvida de fluxo da COGEF: cogef.dsoc@educacao.sp.gov.br.'],
+    ['ambar','Recebeu o 4º quinquênio e não a sexta-parte: confira o pagamento seguinte. Não houve canal de correção individual confirmado até dez/2026.'],
+    ['azul','Quinquênio e aposentadoria podem tramitar juntos: anote no despacho do quinquênio que há aposentadoria em andamento. O quinquênio vai pelo SEI.']],
+  fontes:['d70396','sggd226','d52833','res108','formAme','cart8','doeQQ']
 },
 {
   id:'estrutura', tema:'funcional', ic:'🏛️', setor:'URE Sul 1', novo:true,
@@ -1176,8 +1245,15 @@ const DEMANDAS = [
     ['Res. SEDUC nº 108/2025, arts. 1º, VII, e 143 a 145','Estrutura interna da URE e atribuições do SEPES, SEFREP e SEAPE; vigência em 01/08/2025','res108'],
     ['Decreto nº 52.833/2008','Competências detalhadas a que a Res. 108/2025 remete','d52833']
   ],
-  atencao:[['azul','A divisão de tarefas entre SEFREP e SEAPE na prática pode variar. Na dúvida, mande ao SEPES, que encaminha.']],
-  fontes:['d69665','res108','d52833']
+  atencao:[
+    ['azul','A divisão de tarefas entre SEFREP e SEAPE na prática pode variar. Na dúvida, mande ao SEPES, que encaminha.'],
+    ['azul','<strong>E-mails da URE Sul 1 informados às escolas em 2026</strong> (confirme se mudaram): extinção a pedido → extincaocontratual@outlook.com; mudança de sede (Formulário 02) → formulario2nfp@outlook.com; pecúnia de licença-prêmio → pecunia-diretoria-sul1@outlook.com; gozo de licença-prêmio → lauda-licencapremio-nfp@outlook.com; alteração de BFE → alteracao-bfe-nfp@outlook.com.'],
+    ['azul','Pelo SEI: processo de quinquênio → SEFREP; processo de inassiduidade → SEAPE.'],
+    ['azul','Chamados: desde 10/11/2026 a URE Sul 1 usa o novo Portal de Atendimento “Fale com a SEDUC” (entrar com gov.br; trio gestor, coordenador e professor entram como “Demais perfis”).']
+  ,
+    ['azul','Outros endereços citados às escolas: classificação como PCD (Cat. A e F) → pericias.pcd@sp.gov.br; COGEF → cogef.dsoc@educacao.sp.gov.br; COMOB → comob@educacao.sp.gov.br; IAMSPE (inclusão e cancelamento de agregados) → e-mail do SEAPE; contagem de tempo com erro → supervisoras responsáveis pela atribuição.'],
+    ['azul','No SEI, ao enviar à URE, marque “manter aberto na escola” para continuar acompanhando o processo.']],
+  fontes:['d69665','res108','d52833','faleSeduc']
 },
 {
   id:'acidente', tema:'ausencias', ic:'⚠️', setor:'SEAPE / SEFREP',
@@ -1227,8 +1303,12 @@ const DEMANDAS = [
     ['Lei nº 10.261/1968, arts. 176 a 180','Regime de férias','fer26'],
     ['Decreto nº 70.435/2026, arts. 5º e 6º','Reprogramação, adiamento de até 60 dias, titular × substituto','fer26']
   ],
-  atencao:[['ambar','Férias docentes seguem o calendário escolar do ano: <span class="verificar">confirmar</span> a resolução vigente.']],
-  fontes:['fer26']
+  atencao:[
+    ['azul','<strong>30 ou 20 dias?</strong> Ficam 20 dias quando, no ano anterior, a soma de faltas justificadas, injustificadas e licenças para pessoa da família, interesses particulares (LIP) ou acompanhar cônjuge passa de 10 (Estatuto, art. 176, § 3º). Licença para tratamento de saúde, licença-gestante, licença-prêmio e falta médica não entram nessa soma.'],
+    ['azul','Ao mudar de função no meio do ano (ex.: professor que passa a vice), as férias não se acumulam: o direito do ano continua sendo um só (30 ou 20 dias).'],
+    ['ambar','Férias docentes seguem o calendário escolar do ano: <span class="verificar">confirmar</span> a resolução vigente.']
+  ],
+  fontes:['fer26','estOrig']
 },
 {
   id:'faltas', tema:'ausencias', ic:'🤒', setor:'SEFREP', novo:true,
@@ -1256,7 +1336,13 @@ const DEMANDAS = [
     ['Lei nº 10.261/1968, art. 256, V, § 1º, e Lei 500/1974, art. 36 (LC 1.361/2021)','Inassiduidade: mais de 15 dias consecutivos ou 20 dias úteis intercalados no ano','inass'],
     ['Comunicado UCRH nº 09/2023','Ausência médica exclusivamente pelo aplicativo SOU.SP','souSp']
   ],
-  atencao:[['erro','Não use mais “falta abonada”. Projetos na ALESP tentam restabelecê-la; enquanto não forem aprovados, vale a revogação.']],
+  atencao:[
+    ['erro','Não use mais “falta abonada”. Projetos na ALESP tentam restabelecê-la; enquanto não forem aprovados, vale a revogação.'],
+    ['azul','Ausência médica parcial (código 278, LC 1.041/2008, art. 1º, II): a tabela do BFE manda observar a carga horária mínima do docente. As regras repassadas às escolas falam em docente com pelo menos 32 aulas semanais, uma vez por mês e até 2 aulas; não localizei o ato com esses números. <span class="verificar">confirmar</span>'],
+    ['ambar','Falta para ir à perícia só deixa de ser falta com convocação publicada no DOE. Sem isso, o servidor assume a falta ou usa a ausência médica, se couber.'],
+    ['ambar','Atestado aceito pelo Estado: de médico ou dentista. Declaração de psicólogo não substitui atestado médico.'],
+    ['azul','No Professor Presente (SED), o requerimento da falta deve ser feito logo no dia seguinte à ausência.']
+  ],
   fontes:['lc1041','lc1361','inass','souSp']
 },
 {
@@ -1271,7 +1357,8 @@ const DEMANDAS = [
     ['Início ainda em 2026','A URE deve encaminhar o expediente à DCARF até 23/11/2026. Providências funcionais e de atribuição concluídas e início do usufruto até 30/11/2026. Vale também para as autorizações publicadas em 13/11/2026.'],
     ['Depois de 23/11/2026','Pedido com início ainda em 2026 é devolvido à URE, porque não há tempo de concluir os procedimentos até 30/11/2026.'],
     ['Início em 2027','Para começar no primeiro dia letivo de 2027 e não concorrer no processo inicial de atribuição, o expediente deve chegar à COMOB até 08/01/2027.'],
-    ['Na escola','Receba o requerimento com antecedência que permita à URE cumprir esses prazos e registre a licença no BFE a partir da publicação.']
+    ['Na escola','Receba o requerimento com antecedência que permita à URE cumprir esses prazos e registre a licença no BFE a partir da publicação (código 107).'],
+    ['No retorno','Envie o formulário de carga horária e o de reassunção, e informe a data da reassunção no PortalNet.']
   ],
   docs:['Requerimento do servidor','Manifestação da direção','Dados funcionais e da atribuição de aulas'],
   modelos:[
@@ -1295,7 +1382,7 @@ const DEMANDAS = [
   chaves:'readaptado readaptacao caas dpme rol de atividades sumula pericia carga horaria reavaliacao cessacao ex readaptado ddapt cogef',
   resumo:'A readaptação depende de inspeção médica do DPME. A CAAS define se é temporária (1 a 2 anos) ou definitiva e fixa o Rol de Atividades. A chefia dá ciência e cópia do rol ao servidor e pede reavaliação à CAAS se houver inadaptação.',
   passos:[
-    ['Pedido de perícia','Requerimento do servidor ao DPME para estudo de readaptação, com relatório médico.'],
+    ['Pedido de perícia','Requerimento do servidor ao DPME para estudo de readaptação, com relatório médico. O agendamento é pedido no e-Sisla, em Junta Médica; a convocação sai no DOE e o servidor leva os exames no dia.'],
     ['Publicação da súmula','Com a súmula publicada, o servidor assume as atribuições compatíveis com o rol.'],
     ['Ciência do rol','A direção entrega cópia do Rol de Atividades e registra a ciência.'],
     ['Carga horária e identificação','Use os modelos de apostila de carga horária e de identificação do readaptado.'],
@@ -1352,7 +1439,7 @@ const DEMANDAS = [
   titulo:'BFE, sede e interrupção de exercício',
   curto:'Incluir, excluir ou alterar no BFE; interrupção e reassunção.',
   publico:['efetivo','ofa','cato','eventual','qae','gestor'],
-  chaves:'bfe boletim frequencia alteracao inclusao exclusao sede interrupcao exercicio cessacao reassuncao paef',
+  chaves:'bfe boletim frequencia alteracao inclusao exclusao sede interrupcao exercicio cessacao reassuncao paef saresp provao paulista aplicador codigo 500 450 sed digitacao',
   resumo:'Alterações no BFE vão com ofício justificado e formulário próprio. Quem está classificado na unidade e não aparece no BFE é incluído como adicional; quem aparece sem estar em exercício (mudança de sede, inatividade, fim de vínculo) deve ser excluído.',
   passos:[
     ['Confira o código de cada ocorrência','Antes de digitar, consulte <a onclick="ir(\'bfe\')" style="cursor:pointer">Códigos do BFE</a>: mostra o fundamento e se o código desconta vencimento, auxílio-transporte ou tempo.'],
@@ -1369,8 +1456,18 @@ const DEMANDAS = [
     m('F09 – Reassunção','1jLYYgtkl3wMMFYdeA2wIaHz9mXHdLA3K','usar','')
   ],
   leis:[['Orientação de rotinas de BFE (DE Diadema, 2025)','Referência externa de procedimento','bfe']],
-  atencao:[['ambar','A fonte é de outra regional. <span class="verificar">confirmar</span> o fluxo da URE Sul 1.']],
-  fontes:['bfe']
+  atencao:[
+    ['ambar','A fonte é de outra regional. <span class="verificar">confirmar</span> o fluxo da URE Sul 1.'],
+    ['azul','Desde a frequência de novembro/2026 (cronograma de dezembro), a digitação do BFE é feita na SED, não mais no PAEC. O sistema não imprime o que foi digitado: guarde prints de cada tela como prova.'],
+    ['azul','<strong>Avaliações externas (comunicado COAPES/COMOB, out/2026):</strong> aplicador de SARESP ou Provão Paulista → código 500 nos dias de aplicação, sem preencher natureza da falta no Professor Presente; as aulas não dadas ficam como ausência para indicar eventual. Docente que dá aula remota pelo CMSP nesses dias → 450. Atividade remota didático-pedagógica → 403.'],
+    ['azul','Outros códigos confirmados na tabela oficial: 491 exame periódico (falta parcial); 013 convocação para reunião/treinamento (QM); 415 convocação para formação continuada; 039 serviços obrigatórios por lei (TRE, júri); 130 folga da Justiça Eleitoral; 490 reunião da CIPA; 395 exoneração; 100 aposentadoria.'],
+    ['ambar','Alteração de BFE já enviado: escolas usam o e-mail alteracao-bfe-nfp@outlook.com; exclusão de tela vai ao SEFREP. Confirme o canal com o SEFREP. <span class="verificar">confirmar</span>']
+  ,
+    ['azul','Licenças: lance primeiro na SED; só depois elas migram para o BFE. Se aparecer “não existe licença informada”, aguarde a migração, que costuma aparecer no dia seguinte. Alguns lançamentos só salvam com o login da Direção.'],
+    ['erro','Nunca use data de publicação fictícia para destravar um lançamento. Se o sistema não aceita, registre o caso e fale com o SEFREP.'],
+    ['ambar','Relato entre colegas, confirme com o setor: quem lançou 503 na SED e o BFE recusou conseguiu lançar com o 001 no BFE. <span class="verificar">confirmar</span>'],
+    ['azul','Código 500 (aplicador de SARESP/Provão): base na Portaria Conjunta SUCOR-SUPED nº 04/2026. Se o BFE rejeitar o 500, registre o caso e avise o SEFREP antes de fechar o boletim.']],
+  fontes:['bfe','sucor04']
 },
 {
   id:'pagamento', tema:'frequencia', ic:'💳', setor:'SEFREP',
@@ -1383,6 +1480,7 @@ const DEMANDAS = [
     ['Compare holerite e BFE','Faltas, substituições e adicionais lançados no mês de referência.'],
     ['Corrija na origem','Se o erro é de lançamento, ajuste o BFE ou envie o formulário que faltou.'],
     ['Abra a verificação','Formulário 12 com o mês, a verba e a diferença.'],
+    ['Escolha o formulário certo','<strong>F17</strong>: aulas livres, e também falta lançada errado que gerou desconto (ex.: justificada no lugar de médica). Corrigir o BFE não basta, envie o F17 pedindo o pagamento. <strong>F29</strong>: aulas em substituição; se a carga foi rejeitada, corrija antes a associação das aulas. Na dúvida entre livre e substituição, envie os dois com o total de aulas do mês. <strong>F15</strong> (ou F12): diferença sem evento que a explique, com a frequência dos meses e os holerites. Pode ir pelo SEI ao SEFREP.'],
     ['Acompanhe o retorno','Registre o protocolo e a resposta.']
   ],
   docs:['Demonstrativo do mês','Cópia do BFE do mês','Formulário 12 ou de dúvidas'],
@@ -1392,7 +1490,14 @@ const DEMANDAS = [
     m('Ofício – Senha para informar pagamentos (Fazenda)','1hmJAyHEpxPIiE17Su4TLjcb2Xm3G4HS6','usar','')
   ],
   leis:[['Formulários da Secretaria da Fazenda (F04, F12)','Comunicação de ocorrências e pedido de verificação de pagamento','—']],
-  atencao:[['ambar','Fluxo e prazos: <span class="verificar">confirmar</span> com a SEFREP.']],
+  atencao:[
+    ['ambar','Fluxo e prazos: <span class="verificar">confirmar</span> com a SEFREP.'],
+    ['azul','Pagamento bloqueado por falta de recadastramento: depois que o servidor conclui o recadastramento no SOU.SP, o desbloqueio é automático. Com a folha aberta, o crédito sai por OCC no 2º dia útil após concluir, para bloqueio de até 3 meses; acima disso, a URE aciona a Divisão de Despesa (informe da SGP, com base na Res. SGGD 09/2026 e IN SGP 09/2026).'],
+    ['azul','Verificação de pagamento: escolas relatam que o próprio servidor pode pedir pelo SOU.SP. A escola continua responsável pelo BFE e pelos formulários.']
+  ,
+    ['azul','Holerite que não aparece no SOU.SP: na página inicial, toque no campo do órgão/cargo e selecione o PV ativo do vínculo. A prévia do contracheque é só para conferência; retroativos podem não constar nela.'],
+    ['azul','Prova de vida que não conclui: oriente atualizar a biometria no Poupatempo ou no TRE. Depois do recadastramento, abra chamado informando a conclusão; o desbloqueio depende da data em que a Fazenda roda o sistema.'],
+    ['ambar','Processo devolvido pela Fazenda por não ser de sua competência: reencaminhe ao setor certo e acompanhe pelo número do SEI.']],
   fontes:[]
 },
 {
@@ -1416,8 +1521,34 @@ const DEMANDAS = [
     ['Lei nº 6.248/1988, arts. 1º a 3º e 6º','Finalidade, cálculo com 6% (redação da LC 755/1994), pagamento por dia trabalhado; não recebe quem está afastado para outro ente','l6248'],
     ['Decreto nº 30.595/1989','Despesa diária × dias trabalhados; não incorpora; sem contribuição previdenciária','d30595']
   ],
-  atencao:[['azul','Se o resultado der zero ou negativo (6% da retribuição maior que a despesa), não há valor a receber.']],
+  atencao:[['azul','Se o resultado der zero ou negativo (6% da retribuição maior que a despesa), não há valor a receber.'],
+    ['ambar','Relato entre colegas, confirme com o setor: o crédito não corresponde ao próprio mês; há defasagem entre o mês de referência e o de crédito, e as ausências do período de referência são descontadas. Mês sem crédito pode se referir a férias ou faltas anteriores. Confira o caso com o SEFREP.']],
   fontes:['l6248','d30595']
+},
+{
+  id:'expediente', tema:'frequencia', ic:'🎄', setor:'SEFREP', novo:true,
+  titulo:'Pontos facultativos, recesso de fim de ano e compensação (2026)',
+  curto:'Recesso de 21 a 25/12 e de 28/12 a 01/01, com revezamento; compensação só de 21 a 23 e de 28 a 30/12.',
+  publico:['efetivo','ofa','cato','qae','gestor'],
+  chaves:'recesso natal ano novo fim de ano ponto facultativo compensacao revezamento expediente dia do servidor 28 de outubro 30 de outubro 24 de dezembro 31 de dezembro feriado decreto 70273',
+  resumo:'O Decreto 70.273/2025 fixou o expediente de 2026. Pontos facultativos: 16, 17 e 18/02 (este até 12h), 20/04, 04 e 05/06, 10/07, Dia do Servidor e 24 e 31/12. O Dia do Servidor foi transferido de 28/10 para 30/10 pelo Decreto 70.925/2026. O recesso de fim de ano tem dois períodos, 21 a 25/12/2026 e 28/12/2026 a 01/01/2027, e os servidores podem revezar-se entre eles, preservando os serviços essenciais.',
+  passos:[
+    ['Monte o revezamento','A chefia define quem fica em cada período do recesso, sem deixar a escola sem atendimento (Decreto 70.273/2025, art. 2º, parágrafo único).'],
+    ['Defina a compensação','Só se compensam as horas de 21 a 23/12 e de 28 a 30/12, à razão de 1 hora por dia, respeitada a jornada. A chefia define como cada servidor compensa (art. 3º).'],
+    ['Sem compensação, há desconto','Quem não compensa tem desconto ou falta no dia sujeito à compensação (art. 3º).'],
+    ['Docentes','O recesso escolar dos professores segue o calendário escolar, não este decreto.']
+  ],
+  docs:['Escala de revezamento assinada pela direção','Controle da compensação (livro de ponto ou planilha)'],
+  modelos:[],
+  leis:[
+    ['Decreto nº 70.273/2025, arts. 1º a 3º','Pontos facultativos, recesso de fim de ano, revezamento e compensação em 2026','d70273'],
+    ['Decreto nº 70.925/2026','Dia do Servidor: expediente normal em 28/10 e ponto facultativo em 30/10/2026','—']
+  ],
+  atencao:[
+    ['azul','24 e 31/12 são ponto facultativo e não entram na compensação.'],
+    ['ambar','Prédio cedido ao TRE em dia de eleição não tem código no BFE: escolas trataram como dia sem expediente. Servidor convocado pela Justiça Eleitoral usa o código 039 e tem direito às folgas da Lei 9.504/1997, art. 98.']
+  ],
+  fontes:['d70273','treTce']
 },
 {
   id:'alimentacao', tema:'frequencia', ic:'🍽️', setor:'SEFREP', novo:true,
@@ -1447,7 +1578,8 @@ const DEMANDAS = [
   ],
   atencao:[
     ['ambar','A defasagem entre o mês da folha, o mês da frequência e o mês das ausências descontadas segue a tabela do manual DIPES. Confira a tabela antes de afirmar que “faltou pagamento”.'],
-    ['azul','Valor e teto mudam por decreto e com a UFESP de cada ano. Os números desta página valem para 2026.']
+    ['azul','Valor e teto mudam por decreto e com a UFESP de cada ano. Os números desta página valem para 2026.'],
+    ['azul','Pagamento de 03/11/2026: a SGP descontou 1 vale de quem recebeu a mais em outubro, porque o ponto facultativo do Dia do Servidor passou de 28/10 para 30/10 (Decreto 70.925/2026). Quem não recebeu a mais não teve desconto. Não é caso de suplementação.']
   ],
   fontes:['aaMan26','aaGuia','d69736','l7524']
 },
@@ -1474,7 +1606,8 @@ const DEMANDAS = [
   ],
   atencao:[
     ['erro','O Decreto 42.564/1997 foi revogado em 01/01/2026. Não use mais a regra antiga como única possibilidade.'],
-    ['ambar','O meio para pedir a antecipação nas férias é definido por ato da Secretaria de Gestão e Governo Digital: <span class="verificar">confirmar</span> com a SEFREP o canal em uso.']
+    ['ambar','O meio para pedir a antecipação nas férias é definido por ato da Secretaria de Gestão e Governo Digital: <span class="verificar">confirmar</span> com a SEFREP o canal em uso.'],
+    ['azul','Férias de janeiro/2027: para docentes efetivos e Cat. F, a URE fez o levantamento da opção por planilha (prazo 25/11/2026) e envia à DFOLP. Para não docentes (inclusive vice e CGP), a opção é marcada no SIPAF, na SED.']
   ],
   fontes:['d70310']
 },
@@ -1591,7 +1724,10 @@ const DEMANDAS = [
     m('Apostila – Alteração de RG','1uQp0elFu5k2hTaAT9SgrgKYiaTtb4T72','usar','')
   ],
   leis:[['Formulário 02 da Secretaria da Fazenda','Atualização do cadastro de pagamento','—']],
-  atencao:[['azul','Mudou nome ou RG: além do Formulário 02, faça a apostila. Só o F02 não atualiza o título ou a portaria.']],
+  atencao:[
+    ['azul','Mudou nome ou RG: além do Formulário 02, faça a apostila. Só o F02 não atualiza o título ou a portaria.'],
+    ['azul','Troca do RG pela CIN: escolas enviaram ao SEFREP, pelo SEI, ofício, apostila de alteração de RG, cópia do documento e lauda. No PortalNet e no contrato, o número da CIN entra sem pontos.']
+  ],
   fontes:[]
 },
 {
@@ -1646,8 +1782,11 @@ const DEMANDAS = [
     ['LC nº 1.144/2011, arts. 15 e 18','GOE como função de designação no QAE','popGoe'],
     ['Decretos nº 57.462/2011, 59.618/2013 e 62.425/2017; Res. SE 85/2012; Res. SEDUC 93/2020','Regras de designação citadas no POP','popGoe']
   ],
-  atencao:[['ambar','Os POPs são da URE Norte 1. Confirme com a SEPES da URE Sul 1 o tipo de processo e os modelos de ofício e portaria.']],
-  fontes:['popGoe','popGoeC']
+  atencao:[['ambar','Os POPs são da URE Norte 1. Confirme com a SEPES da URE Sul 1 o tipo de processo e os modelos de ofício e portaria.'],
+    ['azul','Designação: envie a documentação ao SEPES por e-mail ou pelo protocolo da URE, junto com a certificação de GOE.'],
+    ['ambar','Quem já tem a certificação publicada não refaz o curso; a validade repassada às escolas é de 3 anos (confira a sua publicação). Provas da reabertura do curso: até 14/12/2026.'],
+    ['azul','A Res. SEDUC 115/2026 (DOE 01/12/2026) alterou a Res. 162/2025, que trata do módulo de gestão e administrativo das escolas.']],
+  fontes:['popGoe','popGoeC','res114']
 },
 {
   id:'cgp', tema:'designacao', ic:'🧭', setor:'SEPES', novo:true,
@@ -1710,7 +1849,9 @@ const DEMANDAS = [
     ['Decreto nº 66.794/2022','Opção pelo novo plano','d66794'],
     ['Comunicado DIPES de nov./2026','Reabertura da Evolução 2022-2024: recurso de 18 a 22/11; análise do SEPES de 23 a 24/11/2026','comDip']
   ],
-  atencao:[['erro','Evolução Funcional 2022, 2023 e 2024: recurso só de 18/11 a 22/11/2026, pelo próprio servidor no sistema. Análise e ajustes pelo SEPES em 23 e 24/11/2026.'],['ambar','Os decretos e resoluções de 2005 a 2014 da pasta só valem para quem ficou na carreira antiga.']],
+  atencao:[['erro','Evolução Funcional 2022, 2023 e 2024: recurso só de 18/11 a 22/11/2026, pelo próprio servidor no sistema. Análise e ajustes pelo SEPES em 23 e 24/11/2026.'],['ambar','Os decretos e resoluções de 2005 a 2014 da pasta só valem para quem ficou na carreira antiga.'],
+    ['azul','Antes de fechar a CONTDRHU, confira no processo de evolução anterior o saldo da última evolução e o que já foi usado. Monte os demais documentos e deixe a CONTDRHU por último.'],
+    ['ambar','Processo SEI parado: confira o número e cobre o setor onde ele está.']],
   fontes:['comDip','res59','d69046','lc1374','efvna','d66794']
 }
 ];
