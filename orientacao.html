@@ -365,6 +365,8 @@ const D = id => 'https://drive.google.com/uc?export=download&id=' + id;
 
 const FONTES = {
   in17:{t:'Instrução Normativa SGP nº 17/2026 (DOE 24/11/2026) – afastamento para outro órgão', u:'https://doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/instrucao-normativa-sgp-n-17-de-23-de-novembro-de-2026-20261123112952092301206'},
+  com48:{t:'Comunicado COMOB/DMOB nº 48, de 08/12/2026 – extinção de contratos temporários docentes (LC 1.093/2009)', u:'https://drive.google.com/file/d/1mA8bhCF3MIgD_zPORFcA_nBg3ESIIy8C/view'},
+  com47:{t:'Comunicado COMOB/DMOB nº 47, de 08/12/2026 – manutenção dos contratos de AOE do Apoio à Educação Especial', u:'https://drive.google.com/file/d/10hZyoJ1-5jzoxB8OKfzjNsilTcPTFQ0j/view'},
   res91:{t:'Resolução SEDUC nº 91, de 23/09/2026 (DOE 23/09/2026) – Avaliação de Capacidade Laboral (ACL) de contratados e comissionados no RGPS; revoga a Resolução DIPES de 26/03/2026', u:''},
   portSGP24:{t:'Portaria SGP nº 24, de 04/12/2026 (DOE 07/12/2026) – revoga instruções UCRH 03/2016 (apuração preliminar) e 04/2016, 04/2017, 05/2017 e 05/2018 (insalubridade)', u:''},
   sucor04:{t:'Portaria Conjunta SUCOR-SUPED nº 04, de 30/09/2026 – aplicação do SARESP e do Provão Paulista', u:''},
@@ -595,7 +597,8 @@ const DEMANDAS = [
     ['ambar','Valor dos vencimentos e intervalo entre contratos: <span class="verificar">confirmar</span> com a CECTD antes de publicar o edital.'],
     ['azul','ASE (Agente de Serviços Escolares) usa o mesmo modelo de CTD; confirme com a SEPES se há seleção aberta para essa função.']
   ,
-    ['ambar','AOE de Educação Especial contratado: o 4º módulo do curso é obrigatório.']],
+    ['ambar','AOE de Educação Especial contratado: o 4º módulo do curso é obrigatório.'],
+    ['azul','<strong>AOE do Apoio à Educação Especial (Comunicado COMOB/DMOB nº 47/2026):</strong> o fim dos contratos de PAE com as prestadoras não encerra esses contratos. Associe o AOE ao estudante atendido na SED; sem a associação, ele pesa no módulo da escola. Se o estudante mudar de escola, a supervisão de Educação Especial avalia o remanejamento para outro estudante com determinação judicial pendente na mesma URE, e a associação na SED é atualizada. Recusa ao remanejamento: a URE formaliza a ocorrência.']],
   fontes:['edAOE','edAOEsp','contAOE','bancoT','l9504']
 },
 {
@@ -681,7 +684,7 @@ const DEMANDAS = [
   titulo:'Extinção de contrato, exoneração e dispensa',
   curto:'Encerrar CTD de docente, AOE ou ASE com férias e indenização.',
   publico:['cato','eventual','qae'],
-  chaves:'extincao contratual a pedido pedido de extincao proprio punho carta declaracao rescisao de contrato encerrar contrato dispensa desligamento fim contrato termino vigencia ultimo dia letivo aoe ase docente exoneracao a pedido descumprimento indenizacao intervalo 40 dias',
+  chaves:'extincao automatica contratos 2023 nao permanencia 04/02/2027 estabilidade provisoria gestante portalnet auxilio maternidade comunicado 48 extincao contratual a pedido pedido de extincao proprio punho carta declaracao rescisao de contrato encerrar contrato dispensa desligamento fim contrato termino vigencia ultimo dia letivo aoe ase docente exoneracao a pedido descumprimento indenizacao intervalo 40 dias',
   resumo:'A extinção do CTD segue a LC 1.093/2009, com cálculo de férias (art. 12, II) e da indenização (art. 8º, § 2º, VIII) quando cabível. O motivo e a data da extinção precisam estar claros, pois contam para o intervalo até um novo contrato.',
   passos:[
     ['Identifique o motivo e a data','Veja a tabela “Quando e como o contrato termina”: término do prazo (art. 7º) ou uma das hipóteses do art. 8º.'],
@@ -698,8 +701,17 @@ const DEMANDAS = [
     m('Extinção contratual – AOE e ASE','1CYfAoHuvrCHn5o6d2MwBPzPj1wLK_wbX','usar',''),
     m('F04 – Comunicado de ocorrência','14tN-hmxunGhIQduRLj9UYs8VroYoc5K2','usar','')
   ],
-  leis:[['LC nº 1.093/2009','Férias (art. 12, II), indenização (art. 8º, § 2º, VIII) e intervalo entre contratos','—']],
-  atencao:[['ambar','<strong>Extinção a pedido – fluxo da URE Sul 1:</strong> 1) e-mail para extincaocontratual@outlook.com com a extinção assinada e a declaração de próprio punho; 2) após a resposta do setor, originais por protocolo para assinatura do Coordenador Geral; 3) F04 em processo SEI para o SEFREP.'],['azul','Os modelos citam a Res. SE 67/2009 como base de competência, a mesma usada nos contratos de outras UREs.']],
+  leis:[
+    ['LC nº 1.093/2009','Férias (art. 12, II), indenização (art. 8º, § 2º, VIII) e intervalo entre contratos','—'],
+    ['Comunicado COMOB/DMOB nº 48, de 08/12/2026','Extinção automática dos contratos docentes de 2023, não permanência (04/02/2027) e estabilidade da gestante no PortalNet','com48'],
+    ['Comunicado COMOB/DMOB nº 47, de 08/12/2026','Manutenção dos contratos de AOE do Apoio à Educação Especial','com47']
+  ],
+  atencao:[
+    ['erro','<strong>Até 18/12/2026, estabilidade da gestante no PortalNet:</strong> registre a estabilidade provisória de toda docente que já apresentou a comprovação. Para o processamento automático, só conta a estabilidade registrada no sistema; sem registro, o contrato pode ser extinto mesmo com direito à manutenção (Comunicado COMOB/DMOB nº 48/2026).'],
+    ['azul','<strong>Não permanência – cronograma (Comunicado 48/2026):</strong> 20/01/2027, a URE notifica o docente, com prazo de 3 dias úteis para defesa; 21, 22 e 25/01, recebimento das defesas; 26/01 a 03/02, análise pelo Dirigente Regional; 04/02/2027, vigência da extinção. Confira as indicações de não permanência da escola antes de enviá-las.'],
+    ['azul','<strong>AOE do Apoio à Educação Especial (Comunicado 47/2026):</strong> o encerramento dos contratos de PAE/AE, PAE/AVD e PAE Emergencial não atinge esses AOE, que seguem até o fim da vigência. Mantenha o AOE associado ao estudante na SED: sem a associação, ele passa a contar no módulo da escola.'],
+    ['azul','Não foi confirmada a necessidade de lauda para a extinção a pedido.'],
+    ['ambar','<strong>Extinção a pedido – fluxo da URE Sul 1:</strong> 1) e-mail para extincaocontratual@outlook.com com a extinção assinada e a declaração de próprio punho; 2) após a resposta do setor, originais por protocolo para assinatura do Coordenador Geral; 3) F04 em processo SEI para o SEFREP.'],['azul','Os modelos citam a Res. SE 67/2009 como base de competência, a mesma usada nos contratos de outras UREs.']],
   regras:{
     titulo:'Quando e como o contrato termina',
     intro:'Contrato por tempo determinado de docente, AOE e ASE segue a <b>LC 1.093/2009</b>. Confira abaixo qual é o caso antes de preencher o modelo.',
@@ -709,7 +721,10 @@ const DEMANDAS = [
         ['Demais funções (AOE, ASE): até 12 meses','Art. 7º, caput (LC 1.132/2011)','lc1093c'],
         ['Findo o prazo, o contrato está automaticamente extinto','Art. 7º, § 3º','lc1093c'],
         ['Sem aulas atribuídas, os direitos e obrigações ficam suspensos; o contrato não acaba por isso','Art. 7º, § 2º','lc1093c'],
-        ['Contratos de 2023 que completam 3 anos em 2026: data fim da associação = <b>18/12/2026</b> (último dia letivo); vigência da extinção = <b>19/12/2026</b>, mesmo sendo sábado','Orientação repassada às escolas da URE Sul 1 (nov/2026), coerente com o art. 7º, § 1º e § 3º: o contrato vai até o último dia letivo e se extingue sozinho no dia seguinte','lc1093c']
+        ['Contratos docentes com início em 2023: extintos <b>automaticamente, por processamento de arquivo</b>, no dia seguinte ao último dia letivo do calendário da escola de exercício. A URE não faz cadastro de extinção no sistema','Comunicado COMOB/DMOB nº 48/2026, item 1; LC 1.093/2009, art. 7º, § 3º','lc1093c'],
+        ['Docente indicado à não permanência em todas as escolas em que tem aulas: contrato extinto em <b>04/02/2027</b> (virada da carga horária), com direito a defesa','Comunicado COMOB/DMOB nº 48/2026, item 2','lc1093c'],
+        ['Gestante com estabilidade registrada no PortalNet: o contrato não é extinto e ela participa normalmente da atribuição de 2027','Comunicado COMOB/DMOB nº 48/2026, item 3, I','lc1093c'],
+        ['Em auxílio-maternidade: o contrato continua vigente; ela não participa da atribuição durante o afastamento e a remuneração segue a carga do início do benefício. Ao fim do auxílio e das férias a que tiver direito, o contrato é extinto imediatamente','Comunicado COMOB/DMOB nº 48/2026, itens 3, II, e 4','lc1093c']
       ]},
       {tipo:'limite', titulo:'Extinção antes do prazo', sub:'Hipóteses do art. 8º', itens:[
         ['I – a pedido do contratado','Art. 8º, I – sem indenização (§ 1º)','lc1093c'],
@@ -729,15 +744,13 @@ const DEMANDAS = [
     erros:[
       'Tratar como extinção a falta de aulas atribuídas: nesse caso o contrato fica suspenso (art. 7º, § 2º).',
       'Extinguir por descumprimento sem a notificação e o prazo de defesa de 3 dias úteis (art. 8º, § 3º).',
-      'Lançar indenização em hipótese diferente da conveniência da Administração (art. 8º, §§ 1º e 2º).'
-    ,
-    ['erro','<strong>Até 18/12/2026:</strong> confira um a um os contratos de 2023. Onde houver estabilidade provisória (ex.: gestante), lance a estabilidade no PortalNet para o contrato não ser extinto por engano em 19/12.'],
-    ['azul','Não foi confirmada a necessidade de lauda para a extinção a pedido.']],
-    confirmar:[
-      'Data de assinatura dos documentos quando a vigência da extinção cai em sábado: há escolas usando o 1º dia útil seguinte (21/12/2026) só para a assinatura, sem mudar a vigência de 19/12/2026. Não localizei norma escrita sobre a data da assinatura: siga o que o SEFREP indicar.'
-    ]
+      'Lançar indenização em hipótese diferente da conveniência da Administração (art. 8º, §§ 1º e 2º).',
+      'Deixar de registrar no PortalNet a estabilidade provisória da gestante: sem o registro, o processamento automático extingue o contrato (Comunicado COMOB/DMOB nº 48/2026, item 3).',
+      'Extinguir o AOE do Apoio à Educação Especial por causa do fim dos contratos de PAE (prestadoras): esses AOE continuam em exercício (Comunicado COMOB/DMOB nº 47/2026).'
+    ],
+    confirmar:[]
   },
-  fontes:['lc1093c']
+  fontes:['lc1093c','com48','com47']
 },
 {
   id:'licenca_premio', tema:'ausencias', ic:'🏖️', setor:'SEAPE', novo:true,
@@ -777,7 +790,9 @@ const DEMANDAS = [
     ['azul','<strong>Canais da URE Sul 1 informados às escolas em 2026:</strong> pecúnia → pecunia-diretoria-sul1@outlook.com; gozo (lauda) → lauda-licencapremio-nfp@outlook.com. Confirme com a SEAPE antes de enviar, pois os endereços podem mudar.'],
     ['azul','Fundamento usado na certidão (texto circulado na URE em set/2026): “arts. 209 e 213 da Lei 10.261/68, alterados pela LC 857/99, e LC 644/89, com a redação da LC 1.048/2008, da LC 226/2026 e do Decreto 70.396/2026”. Confira com o modelo da SEAPE.'],
     ['ambar','A Instrução Normativa SGP nº 15, de 04/11/2026, trouxe novos pedidos feitos pelo próprio servidor no SOU. Escolas relatam que o pedido de fruição da licença-prêmio passou a aparecer lá. Não consegui ler o texto oficial: leia a IN e confirme com a SEAPE antes de mudar o fluxo. <span class="verificar">confirmar</span>']
-  ],
+  ,
+    ['azul','Depois da publicação do gozo, a licença-prêmio é apontada no GDAENET, no mesmo lugar da licença-saúde, com o código 009; só então aparece na SED. Se não aparecer na SED, confira primeiro o GDAENET.'],
+    ['azul','Pecúnia vai pelo e-mail da pecúnia, não pelo SEI. Pedido de gozo enviado à lauda: procure a publicação no DOE antes de reenviar.']],
   regras:{
     titulo:'O que conta e o que não conta no bloco de 5 anos',
     intro:'O servidor ganha 90 dias a cada 5 anos de exercício <b>ininterrupto</b> e <b>sem penalidade</b> (Estatuto, art. 209). O art. 210 diz o que <b>não</b> interrompe esse exercício. Use a tabela para classificar cada ausência do período.',
@@ -826,9 +841,7 @@ const DEMANDAS = [
       'Pular o período de 28/05/2020 a 31/12/2021: desde 13/01/2026 ele conta. Certidões que o pularam precisam de revisão.',
       'Lançar como ausência a folga do TRE, a licença-gestante, a licença-paternidade ou a licença-adoção: todas são exercício (art. 78).',
       'Esquecer que uma única penalidade no período impede o bloco (art. 209).'
-    ,
-    ['azul','Depois da publicação do gozo, a licença-prêmio é apontada no GDAENET, no mesmo lugar da licença-saúde, com o código 009; só então aparece na SED. Se não aparecer na SED, confira primeiro o GDAENET.'],
-    ['azul','Pecúnia vai pelo e-mail da pecúnia, não pelo SEI. Pedido de gozo enviado à lauda: procure a publicação no DOE antes de reenviar.']],
+    ],
     confirmar:[
       'A data em que começa o novo bloco depois de uma interrupção: não localizei norma ou orientação escrita. Confirme com a SEAPE da URE antes de emitir a certidão.',
       'Tempo de docente eventual no bloco: escolas relatam que o SEFREP confirmou que conta (out/2026), mas não localizei o ato. Peça a orientação por escrito antes de incluir.',
@@ -1156,7 +1169,8 @@ const DEMANDAS = [
     ['azul','Adoção: a Instrução Normativa SGP nº 21, de 02/12/2026, dispõe sobre os procedimentos da licença por adoção ou guarda judicial para fins de adoção. Consulte o texto antes de instruir o pedido.'],
     ['azul','Admitida pela Lei 500 após 02/06/2007: licença à gestante de 180 dias (IN SGP 18/2026, art. 19).'],
     ['azul','Licença-paternidade do servidor estadual: 20 dias desde a Lei 18.473, de 03/06/2026 (Estatuto, art. 198-A).']
-  ],
+  ,
+    ['azul','Contratada docente e fim de contrato (Comunicado COMOB/DMOB nº 48/2026): gestante com estabilidade registrada no PortalNet não tem o contrato extinto e participa da atribuição; em auxílio-maternidade, o contrato segue vigente, ela não participa da atribuição e, ao fim do benefício e das férias, o contrato é extinto se era de 2023 ou indicado à não permanência.']],
   fontes:['lc1054','d69234','in18','l18473','dng23','l15371','in21']
 },
 {
