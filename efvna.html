@@ -404,7 +404,7 @@ button.ic{display:inline-flex;align-items:center;gap:7px}
   <div class="fields">
     <label class="f">Exercício no cargo/função (início da CTC)<input type="date" id="tExerc"></label>
     <label class="f">Início da contagem do roteiro<input type="date" id="tInicio" title="Primeira evolução: o exercício. Demais: a vigência da última evolução."></label>
-    <label class="f">CTC até (opcional)<input type="date" id="tAte" title="Em branco: 31/12 do ano em que o interstício se completa"></label>
+    <label class="f">CTC até (opcional)<input type="date" id="tAte" title="Em branco: até a data de hoje"></label>
     <label class="f">Interstício exigido<input type="text" id="tReq" readonly></label>
   </div>
   <p class="note" id="ctcIni" style="margin-top:8px"></p>
@@ -452,7 +452,7 @@ button.ic{display:inline-flex;align-items:center;gap:7px}
 <aside class="side" id="pedido"><div class="result" id="result" aria-live="polite"></div></aside>
 </div>
 </div>
-<p class="versao">Versão de 31/10/2026 (2) · CTC com somas automáticas, frente e verso em A4 paisagem</p>
+<p class="versao">Versão de 09/12/2026 · CTC com todo o período (até hoje), somas automáticas, frente e verso em A4 paisagem</p>
 <div class="toast" id="toast" hidden></div>
 <button class="fab" id="fab" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg> Dúvidas</button>
 <div class="scrim" id="scrim" hidden></div>
@@ -616,8 +616,7 @@ function parseDias(str,ano){const res={dates:[],n:0,bad:[]};if(str==null||!Strin
   res.dates=[...new Set(res.dates)].filter(d=>d.startsWith(ano+'-')).sort();return res}
 function anoTipos(ano){return S.tempo.anos[ano]||{}}
 function ctcStartIso(){const A=S.tempo.ctcAnt;if(A&&A.ini&&A.linhas&&A.linhas.length)return A.ini;const ex=S.serv.inicioCargo,ini=S.tempo.inicio;if(ex&&pd(ex))return ini&&ini<ex?ini:ex;return ini||''}
-function ctcEndIso(T){if(S.tempo.ate)return S.tempo.ate;T=T||calcTempo();const hoje=todayIso();if(!T)return hoje;
-  const y=T.end?T.end.getUTCFullYear():+hoje.slice(0,4);const dez=y+'-12-31';return dez>hoje?hoje:dez}
+function ctcEndIso(T){if(S.tempo.ate)return S.tempo.ate;return todayIso()}
 function ctcRange(){const a=ctcStartIso();return a?br(a)+' a '+br(ctcEndIso()):'—'}
 function dayMap(start){const m=new Map();const ini=start||S.tempo.inicio||'0000';
   for(const ano of Object.keys(S.tempo.anos)){const at=S.tempo.anos[ano];const und=[];
@@ -720,7 +719,7 @@ function yearList(T){const y0=pd(ctcStartIso()||S.tempo.inicio).getUTCFullYear()
   const out=[];for(let y=y0;y<=Math.min(y1,y0+45);y++)out.push(y);return out}
 function daysInYear(y){const ini=pd(ctcStartIso()||S.tempo.inicio);const a=ini.getUTCFullYear()===y?ini:pd(y+'-01-01');return Math.round((pd(y+'-12-31')-a)/864e5)+1}
 function updNote(){const ci=ctcStartIso(),el=document.getElementById('ctcIni');if(!ci){el.innerHTML='';return}const T=calcTempo();
-  el.innerHTML=`<b>Roteiro:</b> ${br(S.tempo.inicio)} a ${T&&T.end?br(T.end):'…'} (só o interstício desta evolução). <b>CTC:</b> ${br(ci)} a ${br(ctcEndIso(T))} (todo o tempo no cargo/função${S.tempo.ate?', até a data final informada':', até 31/12 do ano em que o interstício termina'}).${S.serv.inicioCargo?'':' <b>Informe o exercício no cargo</b> para a CTC começar no lugar certo.'}`}
+  el.innerHTML=`<b>Roteiro:</b> ${br(S.tempo.inicio)} a ${T&&T.end?br(T.end):'…'} (só o interstício desta evolução). <b>CTC:</b> ${br(ci)} a ${br(ctcEndIso(T))} (todo o tempo no cargo/função${S.tempo.ate?', até a data final informada':', até hoje'}).${S.serv.inicioCargo?'':' <b>Informe o exercício no cargo</b> para a CTC começar no lugar certo.'}`}
 function renderTempo(){const R=regra();document.getElementById('tExerc').value=S.serv.inicioCargo||'';document.getElementById('tInicio').value=S.tempo.inicio||'';document.getElementById('tAte').value=S.tempo.ate||'';
   document.getElementById('tReq').value=R.anos+' anos = '+R.dias.toLocaleString('pt-BR')+' dias líquidos';document.getElementById('lc173').checked=!!S.tempo.lc173;
   updNote();
@@ -1030,7 +1029,8 @@ async function ctcXlsx(c){const zip=await JSZip.loadAsync(b64(TPL.ctc));const s=
   const OBS_CH=78,OBS_LH=8.8;const altura=r=>r.obs?Math.max(12.75,wrapLines(r.obs,OBS_CH)*OBS_LH+3):12.75;
   const rows=(X?X.rows:[]).map(r=>{const o=Object.assign({},r);if(!r.imp){o.inc=Object.assign({},r.inc||{});if(r.cols.F)o.inc.P=r.cols.F}return o});
   const B1=32*12.75,B2=26*12.75;const front=[],back=[];let u1=0;
-  for(const r of rows){const h=altura(r);if(back.length===0&&front.length<32&&(u1+h<=B1||front.length===0)){front.push(r);u1+=h}else back.push(r)}
+  const minF=Math.max(0,rows.length-26);for(const r of rows){const h=altura(r);if(back.length===0&&front.length<32&&(u1+h<=B1||front.length<Math.max(1,minF))){front.push(r);u1+=h}else back.push(r)}
+  if(back.length>26)toast('Atenção: a CTC tem mais linhas do que cabem na frente e no verso ('+rows.length+'). Confira as últimas linhas.');
   function writeRow(ed,rn,r,prevRef){if(r.ano)ed.set('C'+rn,String(r.ano));if(r.bruto)ed.set('D'+rn,r.bruto);cols8.forEach(k=>{if(r.cols[k])ed.set(k+rn,r.cols[k])});if(r.inc)Object.entries(r.inc).forEach(([c,v])=>{if(v)ed.set(c+rn,v)});
     const pv=k=>prevRef?prevRef(k):'0';
     ed.set('R'+rn,r.ats,fATS(rn,pv('R')));ed.set('T'+rn,r.ats,fATS(rn,pv('T')));ed.set('U'+rn,r.apos,fAPO(rn,pv('U')));ed.set('W'+rn,r.serv,fSER(rn,pv('W')));ed.set('X'+rn,r.serv,fSER(rn,pv('X')));ed.set('Y'+rn,r.serv,fSER(rn,pv('Y')));
@@ -1678,7 +1678,7 @@ const FAQ=[
   <li>Os pontos de cada documento são multiplicados pelo peso do fator. Exemplo do nível I→II: dois cursos de 60h = (5+5) × 4 = 40 pontos.</li>
   <li>Não valem: certificado sem data de emissão, carga horária ou período; curso abaixo de 30h; documento que serviu para o ingresso no cargo; documento já usado em outra evolução.</li></ul>`],
  ['Como a vigência é definida?','<p>A evolução vale a partir do dia em que todos os requisitos foram cumpridos: o dia seguinte ao fim do interstício ou a data de emissão do último certificado usado, o que ocorrer por último (item 6 da Instrução Conjunta CGRH/CGEB de 03/09/2014). Por isso a página escolhe os certificados mais antigos que bastam: documento a mais, mais recente, atrasa a vigência.</p>'],
- ['Qual a diferença entre o roteiro e a CTC?','<p>O <b>roteiro</b> conta só o interstício desta evolução: começa na vigência da última evolução (ou no exercício, se for a primeira) e vai até o dia em que se completam os dias líquidos. Ex.: 13/11/2018 a 12/11/2022.</p><p>A <b>CTC</b> certifica todo o tempo no cargo ou função: começa no <b>exercício</b> e vai até 31/12 do ano em que o interstício termina (ou até a data final que você informar), ano a ano, com todas as faltas. Por isso, lance também as faltas dos anos anteriores ao início da contagem: elas aparecem só na CTC.</p>'],
+ ['Qual a diferença entre o roteiro e a CTC?','<p>O <b>roteiro</b> conta só o interstício desta evolução: começa na vigência da última evolução (ou no exercício, se for a primeira) e vai até o dia em que se completam os dias líquidos. Ex.: 13/11/2018 a 12/11/2022.</p><p>A <b>CTC</b> certifica todo o tempo no cargo ou função: começa no <b>exercício</b> e vai até a data de hoje (ou até a data final que você informar em "CTC até"), ano a ano, com todas as faltas. Por isso, lance também as faltas dos anos anteriores ao início da contagem: elas aparecem só na CTC.</p>'],
  ['Quais faltas descontam do interstício?','<p>Descontam: faltas justificadas (J), injustificadas (I), falta médica (FM), licença-saúde (LS), licença por pessoa da família (LF), licença sem vencimentos (LSV) e afastamentos não computáveis.</p><p>Não descontam: férias, licença-prêmio, licença-gestante, licença-paternidade, gala, nojo, faltas abonadas, doação de sangue, serviços obrigatórios por lei e acidente de trabalho.</p>'],
  ['Como aproveitar o processo antigo e os certificados novos?','<p>Use a área <b>Analisar documentos</b>, no começo da página. Arraste os arquivos de uma vez:</p><ul><li><b>Ficha salva (.html)</b> da evolução anterior: carrega todos os dados, faltas e títulos. É o jeito mais completo.</li><li><b>Certificados em PDF digital</b> (com texto selecionável, como os baixados da EFAPE): cada um vira um título preenchido em Certificados. Confira carga horária, datas e homologação.</li><li><b>Frequência Digitada</b> da SED: abre a conferência das faltas.</li><li><b>Processo antigo escaneado</b> (PDF de imagens ou fotos): fica disponível no botão <b>Ver</b>, ao lado da tela, para você consultar enquanto preenche.</li></ul><p>Sem internet e sem IA não é possível ler documentos escaneados; por isso, a partir do primeiro processo feito aqui, salve sempre a <b>ficha</b> do servidor: na próxima evolução basta abri-la e atualizar.</p>'],
  ['Como incluir portarias, nomeação, enquadramento e ATS nas observações da CTC?','<p>Na seção <b>Tempo e faltas</b>, abra o ano (clique no número de faltas) e use o campo <b>Eventos funcionais do ano</b>. O texto entra nas Observações da CTC daquele ano, junto com as faltas e o "Frequente". Logo ao lado aparece <b>como sai na CTC</b>.</p><p>Se precisar redigir a observação inteira do seu jeito, clique em <b>Editar o texto completo</b>: o texto que você escrever substitui o automático naquele ano. Para voltar ao automático, clique em <b>Voltar ao texto automático</b>.</p>'],
