@@ -43,6 +43,12 @@ h2,h3,h4,.btn,.nav-brand{font-family:'Poppins','Inter',sans-serif}
 .clock span{display:block;font-size:.74rem;color:var(--muted);line-height:1.2}
 .btn-fs{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.2s}
 .btn-fs:hover{border-color:var(--blue);color:var(--blue)}
+#musicBtn[aria-pressed="true"],#snowBtn[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#musicBtn[aria-pressed="true"] .mute{display:none}
+#musicBtn[aria-pressed="true"] svg{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){#musicBtn[aria-pressed="true"] svg{animation:none}}
 
 /* Destaque */
 .hero{flex-shrink:0;position:relative;overflow:hidden;background:linear-gradient(180deg,#faf5ef 0%,#fff 100%)}
@@ -116,7 +122,7 @@ h2,h3,h4,.btn,.nav-brand{font-family:'Poppins','Inter',sans-serif}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .sec-head h3{font-size:1.25rem;font-weight:700;color:var(--ink)}
 .sec-head span{font:600 .74rem 'Poppins',sans-serif;color:var(--blue);background:var(--blue-soft);padding:5px 12px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{position:relative;z-index:0;display:flex;flex-direction:column;padding:28px 24px 24px;border-radius:20px;background:#fff;text-decoration:none;color:var(--text);
   border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(70,10,30,.12);overflow:hidden;transition:.35s cubic-bezier(.2,.8,.2,1);animation:rise .5s both;min-height:200px}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -155,6 +161,7 @@ footer b{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
+<canvas id="neve" aria-hidden="true"></canvas>
   <nav class="nav">
     <div class="wrap">
       <div class="nav-brand">
@@ -166,6 +173,8 @@ footer b{color:#fff;font-weight:600}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <div><b id="time">--:--</b><span id="date"></span></div>
         </div>
+        <button class="btn-fs" id="snowBtn" title="Neve: desligar" aria-label="Efeito de neve" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5 4.2 17.5"/><path d="m9.5 3.8 2.5 2 2.5-2M9.5 20.2l2.5-2 2.5 2"/></svg></button>
+        <button class="btn-fs" id="musicBtn" title="Música ambiente: ligar" aria-label="Música ambiente" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="mute" d="M3 3l18 18"/></svg></button>
         <button class="btn-fs" id="fsBtn" title="Tela cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
       </div>
     </div>
@@ -222,7 +231,7 @@ footer b{color:#fff;font-weight:600}
    LINKS — para incluir, remover ou mudar um botão,
    edite esta lista e suba o arquivo de novo no GitHub.
    icon: news, folder, idcard, history, school, inclusao, doc, chart, search, link, calendar, mail, users, globe, star
-   color: 0 vinho · 1 laranja · 2 roxo · 3 verde · 4 dourado · 5 vermelho · 6 verde-azulado · 7 azul
+   color: 0 vinho · 1 laranja · 2 roxo · 3 verde · 4 dourado · 5 vermelho · 6 verde-azulado · 7 azul · 8 anil
    ====================================================== */
 const LINKS = [
   { title:"Publicação", desc:"Acompanhe as publicações do Diário Oficial relacionadas aos servidores.",
@@ -240,7 +249,9 @@ const LINKS = [
   { title:"Atendimento à Educação Especial", desc:"Painel pedagógico dos estudantes da Educação Especial.",
     url:"https://edilson2107-cyber.github.io/material-escolar/painel-pedagogico-af-em.html", icon:"inclusao", color:6 },
   { title:"SEPES", desc:"Serviços de pessoal e vida funcional dos servidores.",
-    url:"https://edilson2107-cyber.github.io/material-escolar/sepes.html", icon:"users", color:7 }
+    url:"https://edilson2107-cyber.github.io/material-escolar/sepes.html", icon:"users", color:7 },
+  { title:"Atribuição 2027", desc:"Processo anual de atribuição de classes e aulas 2027.",
+    url:"https://script.google.com/macros/s/AKfycbyKmX-Z1dV97ML4bj4yvBi-pnUJJFN_AvUtmiSQ8haxRi_dtY_xPLVlOICTag5gBY7a4Q/exec", icon:"calendar", color:8 }
 ];
 
 /* ======================================================
@@ -345,7 +356,7 @@ const ICONS = {
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   star:'<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9Z"/>'
 };
-const COLORS = [["#7a1035","#f8edf1"],["#f97316","#fff1e6"],["#7c3aed","#f1eafe"],["#10b981","#e5f7f0"],["#a0782b","#f7f0e1"],["#e11d48","#fdebef"],["#0f766e","#e3f4f1"],["#1d4ed8","#e8effd"]];
+const COLORS = [["#7a1035","#f8edf1"],["#f97316","#fff1e6"],["#7c3aed","#f1eafe"],["#10b981","#e5f7f0"],["#a0782b","#f7f0e1"],["#e11d48","#fdebef"],["#0f766e","#e3f4f1"],["#1d4ed8","#e8effd"],["#4f46e5","#eef0fe"]];
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||ICONS.link}</svg>`;
 
@@ -448,6 +459,121 @@ nameForm.onsubmit=e=>{
 };
 if(!userName) setTimeout(askName,900);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") nameModal.classList.remove("open"); });
+
+/* ---------- Música ambiente (gerada pela própria página) ---------- */
+const MUSICA_VOLUME = 0.10;   // 0.05 = mais baixo · 0.20 = mais alto
+const ACORDES = [            // Dó maj7 · Lá m7 · Fá maj7 · Sol (4 s cada)
+  [130.81,196.00,246.94,329.63],[110.00,164.81,196.00,261.63],
+  [87.31,174.61,220.00,329.63],[98.00,146.83,196.00,246.94]];
+const MELODIA = [523.25,587.33,659.25,783.99,880.00,659.25,587.33,523.25];
+let ac=null, mest=null, bus=null, musTimer=null, musOn=false, passo=0;
+function nota(freq, ini, dur, vol, tipo){
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type=tipo; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,ini);
+  g.gain.linearRampToValueAtTime(vol, ini+(tipo==="sine"?0.02:1.2));
+  g.gain.exponentialRampToValueAtTime(0.0001, ini+dur);
+  o.connect(g); g.connect(bus); o.start(ini); o.stop(ini+dur+0.1);
+}
+function compasso(){
+  const t=ac.currentTime+0.05, ac4=ACORDES[passo%4];
+  ac4.forEach(f=>nota(f, t, 5.2, 0.09, "triangle"));          // acorde suave
+  nota(ac4[0]/2, t, 4.6, 0.10, "sine");                         // baixo
+  for(let k=0;k<4;k++){                                          // notas de piano leves
+    if(Math.random()<0.7) nota(MELODIA[Math.floor(Math.random()*MELODIA.length)], t+k+Math.random()*0.15, 2.4, 0.05, "sine");
+  }
+  passo++;
+}
+function ligaMusica(){
+  if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    mest=ac.createGain(); mest.gain.value=0; mest.connect(ac.destination);
+    const filtro=ac.createBiquadFilter(); filtro.type="lowpass"; filtro.frequency.value=1800;
+    const eco=ac.createDelay(); eco.delayTime.value=0.42;
+    const retorno=ac.createGain(); retorno.gain.value=0.32;
+    const molhado=ac.createGain(); molhado.gain.value=0.35;
+    bus=ac.createGain(); bus.connect(filtro); filtro.connect(mest);
+    filtro.connect(eco); eco.connect(retorno); retorno.connect(eco); eco.connect(molhado); molhado.connect(mest);
+  }
+  ac.resume();
+  mest.gain.cancelScheduledValues(ac.currentTime);
+  mest.gain.setTargetAtTime(MUSICA_VOLUME, ac.currentTime, 0.8);
+  if(!musTimer){ compasso(); musTimer=setInterval(compasso, 4000); }
+  musOn=true; marcaMusica();
+}
+function desligaMusica(){
+  musOn=false; marcaMusica();
+  if(!ac) return;
+  mest.gain.setTargetAtTime(0, ac.currentTime, 0.4);
+  clearInterval(musTimer); musTimer=null;
+  setTimeout(()=>{ if(!musOn) ac.suspend(); }, 2500);
+}
+function marcaMusica(){
+  musicBtn.setAttribute("aria-pressed", musOn?"true":"false");
+  musicBtn.title = musOn ? "Música ambiente: desligar" : "Música ambiente: ligar";
+  try{ localStorage.setItem("portal-musica", musOn?"1":"0"); }catch(e){}
+}
+musicBtn.onclick = ()=>{ musOn ? desligaMusica() : ligaMusica(); };
+/* Se a música estava ligada da última vez, volta no primeiro clique na página
+   (o navegador não deixa tocar som antes de a pessoa interagir). */
+try{
+  if(localStorage.getItem("portal-musica")==="1"){
+    const volta = e=>{ if(e.target.closest("#musicBtn")) return; if(!musOn) ligaMusica(); };
+    document.addEventListener("pointerdown", volta, {once:true});
+    document.addEventListener("keydown", volta, {once:true});
+  }
+}catch(e){}
+
+/* ---------- Neve de Natal ----------
+   Liga sozinha de 1º de dezembro a 6 de janeiro. O botão ❄ liga e desliga.
+   NEVE_QTD: quantidade de flocos (60 = leve · 140 = nevasca) */
+const NEVE_QTD = 90;
+const neveCv = document.getElementById("neve"), nctx = neveCv.getContext("2d");
+let flocos = [], neveOn = false, neveRaf = null, nW = 0, nH = 0, nDpr = 1;
+function tamNeve(){ nDpr = Math.min(window.devicePixelRatio||1, 2); nW = innerWidth; nH = innerHeight;
+  neveCv.width = nW*nDpr; neveCv.height = nH*nDpr; nctx.setTransform(nDpr,0,0,nDpr,0,0); }
+function novoFloco(topo){ const cristal = Math.random() < 0.16; const r = cristal ? 5 + Math.random()*4 : 1.6 + Math.random()*3;
+  return { x: Math.random()*nW, y: topo ? -12 - Math.random()*nH*0.2 : Math.random()*nH, r, cristal,
+           vy: 0.35 + Math.random()*0.5 + (cristal?0.1:r*0.12), fase: Math.random()*6.28, amp: 0.3 + Math.random()*0.8,
+           ang: Math.random()*6.28, giro: (Math.random()-.5)*0.02, a: 0.7 + Math.random()*0.3 }; }
+function desenhaNeve(){
+  nctx.clearRect(0,0,nW,nH);
+  for(const f of flocos){
+    f.fase += 0.012; f.y += f.vy; f.x += Math.sin(f.fase)*f.amp*0.5;
+    if(f.y > nH + 8 || f.x < -10 || f.x > nW + 10) Object.assign(f, novoFloco(true));
+    if(f.cristal){
+      f.ang += f.giro; nctx.save(); nctx.translate(f.x, f.y); nctx.rotate(f.ang);
+      nctx.strokeStyle = `rgba(150,172,205,${f.a*0.85})`; nctx.lineWidth = 1.2; nctx.lineCap = "round";
+      for(let k=0;k<6;k++){ nctx.rotate(1.0472); nctx.beginPath(); nctx.moveTo(0,0); nctx.lineTo(0,-f.r);
+        nctx.moveTo(0,-f.r*0.55); nctx.lineTo(-f.r*0.28,-f.r*0.78); nctx.moveTo(0,-f.r*0.55); nctx.lineTo(f.r*0.28,-f.r*0.78); nctx.stroke(); }
+      nctx.restore();
+    } else {
+      const gr = nctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r*1.8);
+      gr.addColorStop(0, `rgba(255,255,255,${f.a})`);
+      gr.addColorStop(0.45, `rgba(214,225,240,${f.a*0.9})`);
+      gr.addColorStop(1, "rgba(214,225,240,0)");
+      nctx.fillStyle = gr; nctx.beginPath(); nctx.arc(f.x, f.y, f.r*1.8, 0, 6.2832); nctx.fill();
+    }
+  }
+  neveRaf = requestAnimationFrame(desenhaNeve);
+}
+function ligaNeve(){ neveOn = true; tamNeve(); if(!flocos.length) flocos = Array.from({length:NEVE_QTD},()=>novoFloco(false));
+  neveCv.style.display = ""; if(!neveRaf) desenhaNeve(); marcaNeve(); }
+function desligaNeve(){ neveOn = false; cancelAnimationFrame(neveRaf); neveRaf = null; nctx.clearRect(0,0,nW,nH); neveCv.style.display = "none"; marcaNeve(); }
+function marcaNeve(){ snowBtn.setAttribute("aria-pressed", neveOn?"true":"false"); snowBtn.title = neveOn ? "Neve: desligar" : "Neve: ligar";
+  try{ localStorage.setItem("portal-neve", neveOn?"1":"0"); }catch(e){} }
+snowBtn.onclick = ()=>{ neveOn ? desligaNeve() : ligaNeve(); };
+addEventListener("resize", ()=>{ if(neveOn) tamNeve(); });
+document.addEventListener("visibilitychange", ()=>{ if(!neveOn) return;
+  if(document.hidden){ cancelAnimationFrame(neveRaf); neveRaf = null; } else if(!neveRaf) desenhaNeve(); });
+(function(){
+  const d = new Date(), m = d.getMonth(), dia = d.getDate();
+  const epoca = m === 11 || (m === 0 && dia <= 6);
+  snowBtn.style.display = epoca ? "" : "none";
+  let pref = null; try{ pref = localStorage.getItem("portal-neve"); }catch(e){}
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(epoca && pref !== "0" && !calmo) ligaNeve(); else { neveCv.style.display = "none"; marcaNeve(); }
+})();
 
 /* Tela cheia */
 fsBtn.onclick = ()=>{
